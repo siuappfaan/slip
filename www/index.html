@@ -50,11 +50,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div id=sheet onclick="this.style.display='none'"><div id=sh onclick=event.stopPropagation()></div></div>
 <div id=wn>
  <div class=bar><h2>What's new</h2><span class=sp></span><button class=ic id=th aria-label="Toggle dark or light mode"><svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><circle cx=12 cy=12 r=9 /><path d="M12 3a9 9 0 0 1 0 18z" fill=currentColor /></svg></button></div>
+ <h3>1.0.1</h3><ul><li>Fix blank screen on launch</li><li>Show an error message if something fails at startup</li></ul>
  <h3>1.0.0</h3><ul><li>Pick a notes folder and read/write Markdown files</li><li>Subfolders, search, autosave</li><li>Templates with {{date}}, {{time}}, {{title}} and formats like {{date:YYYY-MM-DD}}</li><li>Markdown preview, checklists, save as template</li></ul>
  <button class=b onclick="$('#wn').style.display='none'" style="margin-top:auto">Close</button>
 </div>
 <script>
-const Saf=Capacitor.registerPlugin('Saf'),$=s=>document.querySelector(s),LS=localStorage,VER='1.0.0';
+onerror=(m,u,l)=>document.body.insertAdjacentHTML('afterbegin','<pre style="position:fixed;z-index:99;top:40px;left:8px;right:8px;background:#400;color:#fff;padding:8px;white-space:pre-wrap">'+m+' (line '+l+')</pre>');
+const Saf=Capacitor.Plugins.Saf,$=s=>document.querySelector(s),LS=localStorage,VER='1.0.1';
 const MO=['January','February','March','April','May','June','July','August','September','October','November','December'],DA=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 let root=LS.root||'',stack=[],items=[],note=null,tm,q=Promise.resolve(),cache={},prev=false;
 const cur=()=>stack[stack.length-1],esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
