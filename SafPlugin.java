@@ -1,0 +1,64 @@
+package com.quicknote.app;
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import androidx.activity.result.ActivityResult;
+import androidx.documentfile.provider.DocumentFile;
+import com.getcapacitor.*;
+import com.getcapacitor.annotation.*;
+import java.io.*;
+
+@CapacitorPlugin(name = "Saf")
+public class SafPlugin extends Plugin {
+  private static final int RW = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+  private DocumentFile f(String u) { return DocumentFile.fromTreeUri(getContext(), Uri.parse(u)); }
+  private JSObject uri(DocumentFile d) { JSObject o = new JSObject(); o.put("uri", d.getUri().toString()); return o; }
+
+  @PluginMethod public void pick(PluginCall c) {
+    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+    i.addFlags(RW | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+    startActivityForResult(c, i, "picked");
+  }
+  @ActivityCallback private void picked(PluginCall c, ActivityResult r) {
+    if (c == null) return;
+    if (r.getResultCode() != Activity.RESULT_OK || r.getData() == null) { c.reject("cancelled"); return; }
+    Uri u = r.getData().getData();
+    getContext().getContentResolver().takePersistableUriPermission(u, RW);
+    JSObject o = new JSObject(); o.put("uri", u.toString()); c.resolve(o);
+  }
+  @PluginMethod public void list(PluginCall c) {
+    try {
+      JSArray a = new JSArray();
+      for (DocumentFile d : f(c.getString("uri")).listFiles()) {
+        JSObject o = uri(d); o.put("name", d.getName()); o.put("dir", d.isDirectory()); o.put("mtime", d.lastModified()); a.put(o);
+      }
+      JSObject r = new JSObject(); r.put("files", a); c.resolve(r);
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+  @PluginMethod public void read(PluginCall c) {
+    try (InputStream s = getContext().getContentResolver().openInputStream(Uri.parse(c.getString("uri")))) {
+      ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] k = new byte[8192]; int n;
+      while ((n = s.read(k)) > 0) b.write(k, 0, n);
+      JSObject r = new JSObject(); r.put("text", b.toString("UTF-8")); c.resolve(r);
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+  @PluginMethod public void write(PluginCall c) {
+    try (OutputStream s = getContext().getContentResolver().openOutputStream(Uri.parse(c.getString("uri")), "wt")) {
+      s.write(c.getString("text", "").getBytes("UTF-8")); c.resolve();
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+  @PluginMethod public void create(PluginCall c) {
+    try {
+      DocumentFile p = f(c.getString("parent")), d = Boolean.TRUE.equals(c.getBoolean("dir", false))
+        ? p.createDirectory(c.getString("name")) : p.createFile("application/octet-stream", c.getString("name"));
+      c.resolve(uri(d));
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+  @PluginMethod public void rename(PluginCall c) {
+    try { DocumentFile d = f(c.getString("uri")); d.renameTo(c.getString("name")); c.resolve(uri(d)); }
+    catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+  @PluginMethod public void remove(PluginCall c) {
+    try { f(c.getString("uri")).delete(); c.resolve(); } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+}
