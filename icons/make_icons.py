@@ -31,22 +31,22 @@ R='icons/res';dens={'mdpi':(48,108),'hdpi':(72,162),'xhdpi':(96,216),'xxhdpi':(1
 mono=Image.new('RGBA',L.size,(0,0,0,0));mono.putalpha(L.getchannel('A').point(lambda v:min(255,int(v*1.5))))
 for d,(leg,ad) in dens.items():
     p=f'{R}/mipmap-{d}';os.makedirs(p,exist_ok=True)
-    tile(leg,'square',.62).save(p+'/ic_launcher.png');tile(leg,'circle',.56).save(p+'/ic_launcher_round.png')
-    f=Image.new('RGBA',(ad,ad),(0,0,0,0));place(f,L,.54);f.save(p+'/ic_launcher_foreground.png')
-    m=Image.new('RGBA',(ad,ad),(0,0,0,0));place(m,mono,.54);m.save(p+'/ic_launcher_monochrome.png')
+    tile(leg,'square',.46).save(p+'/ic_launcher.png');tile(leg,'circle',.44).save(p+'/ic_launcher_round.png')
+    f=Image.new('RGBA',(ad,ad),(0,0,0,0));place(f,L,.39);f.save(p+'/ic_launcher_foreground.png')
+    m=Image.new('RGBA',(ad,ad),(0,0,0,0));place(m,mono,.39);m.save(p+'/ic_launcher_monochrome.png')
 os.makedirs(R+'/mipmap-anydpi-v26',exist_ok=True);os.makedirs(R+'/values',exist_ok=True)
 xml='<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n  <background android:drawable="@color/ic_launcher_background"/>\n  <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n  <monochrome android:drawable="@mipmap/ic_launcher_monochrome"/>\n</adaptive-icon>\n'
 for n in('ic_launcher','ic_launcher_round'):open(f'{R}/mipmap-anydpi-v26/{n}.xml','w').write(xml)
 open(R+'/values/ic_launcher_background.xml','w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n  <color name="ic_launcher_background">{HEX}</color>\n</resources>\n')
-big=Image.new('RGBA',(1024,1024),BG+(255,));place(big,L,.62);big.convert('RGB').save('icons/Slip-icon-1024.png')
+big=Image.new('RGBA',(1024,1024),BG+(255,));place(big,L,.5);big.convert('RGB').save('icons/Slip-icon-1024.png')
 os.makedirs('www',exist_ok=True);fit(L,512).save('www/logo.png')
-Image.new('RGB',(64,64),(16,18,20)).save('icons/splash.png')
+Image.new('RGB',(64,64),(32,33,36)).save('icons/splash.png')
 # preview sheet: full square, circle, squircle, themed mono
 pv=Image.new('RGB',(1500,420),(40,40,44))
-fg=Image.new('RGBA',(432,432),(0,0,0,0));place(fg,L,.54)
+fg=Image.new('RGBA',(432,432),(0,0,0,0));place(fg,L,.39)
 def adaptive(mask):
     t=Image.new('RGBA',(432,432),BG+(255,));t.alpha_composite(fg);t.putalpha(aa_mask(432,mask));return t
 for i,t in enumerate([big.resize((380,380),Image.LANCZOS).convert('RGBA'),adaptive('circle').resize((380,380),Image.LANCZOS),adaptive('sq').resize((380,380),Image.LANCZOS)]):pv.paste(t,(20+i*390,20),t)
-mm=Image.new('RGBA',(432,432),(60,80,120,255));mc=Image.new('RGBA',(432,432),(210,225,255,255));mf=Image.new('RGBA',(432,432),(0,0,0,0));place(mf,mono,.54);mc.putalpha(mf.getchannel('A'));mm.alpha_composite(mc);mm.putalpha(aa_mask(432,'circle'))
+mm=Image.new('RGBA',(432,432),(60,80,120,255));mc=Image.new('RGBA',(432,432),(210,225,255,255));mf=Image.new('RGBA',(432,432),(0,0,0,0));place(mf,mono,.39);mc.putalpha(mf.getchannel('A'));mm.alpha_composite(mc);mm.putalpha(aa_mask(432,'circle'))
 pv.paste(mm.resize((380,380),Image.LANCZOS),(1190,20),mm.resize((380,380),Image.LANCZOS))
 pv.save('/tmp/preview.png')
