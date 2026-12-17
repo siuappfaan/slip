@@ -1,6 +1,8 @@
 package com.slip.app;
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.provider.DocumentsContract;
 import androidx.activity.result.ActivityResult;
@@ -70,6 +72,33 @@ public class SafPlugin extends Plugin {
       Uri r = DocumentsContract.moveDocument(getContext().getContentResolver(), doc(c.getString("uri")), doc(c.getString("parent")), doc(c.getString("target")));
       if (r == null) throw new Exception("Moving is not supported here");
       c.resolve(uri(r));
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+
+  // Launcher icon options: each is an activity-alias added to the manifest by scripts/aliases.py.
+  private static final String[] ICONS = {"default", "bold", "gold", "goldbold"};
+  private static final String[] ALIAS = {"MainActivity", "IconBold", "IconGold", "IconGoldBold"};
+  private ComponentName alias(int i) { return new ComponentName(getContext().getPackageName(), getContext().getPackageName() + "." + ALIAS[i]); }
+  private boolean aliasOn(int i) {
+    int s = getContext().getPackageManager().getComponentEnabledSetting(alias(i));
+    return s == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || (s == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && i == 0);
+  }
+  @PluginMethod public void setIcon(PluginCall c) {
+    try {
+      String n = c.getString("name", "default"); int want = -1;
+      for (int i = 0; i < ICONS.length; i++) if (ICONS[i].equals(n)) want = i;
+      if (want < 0) throw new Exception("Unknown icon");
+      PackageManager pm = getContext().getPackageManager();
+      pm.setComponentEnabledSetting(alias(want), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+      for (int i = 0; i < ICONS.length; i++) if (i != want) pm.setComponentEnabledSetting(alias(i), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+      c.resolve();
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+  @PluginMethod public void getIcon(PluginCall c) {
+    try {
+      JSObject r = new JSObject(); r.put("name", "default");
+      for (int i = 0; i < ICONS.length; i++) if (aliasOn(i)) r.put("name", ICONS[i]);
+      c.resolve(r);
     } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
   }
 }
