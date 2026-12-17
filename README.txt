@@ -5,3 +5,4 @@ Install and update with the Obtainium app pointed at this repository.
 To release an update: bump "version" in package.json (and What's new in www/index.html), then push.
 Renaming the app: change appName (and appId if wanted) in capacitor.config.json; names follow automatically.
 Logo: python3 icons/make_icons.py path/to/logo.jpg
+Alternate app icons: scripts/aliases.py adds them to the manifest at build time; regenerate the artwork with python3 icons/make_alt_icons.py.

@@ -11,7 +11,7 @@ import com.getcapacitor.*;
 import com.getcapacitor.annotation.*;
 import java.io.*;
 
-// Safety by design: this plugin has NO delete method, so the app cannot delete your files.
+// Safety by design: the only delete is remove(), which the app calls solely from the Archive folder after a confirmation.
 @CapacitorPlugin(name = "Saf")
 public class SafPlugin extends Plugin {
   private static final int RW = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
@@ -75,9 +75,18 @@ public class SafPlugin extends Plugin {
     } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
   }
 
+  @PluginMethod public void remove(PluginCall c) {
+    try {
+      DocumentFile d = f(c.getString("uri"));
+      if (d == null || !d.exists()) throw new Exception("Not found");
+      if (!d.delete()) throw new Exception("Could not delete");
+      c.resolve();
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+
   // Launcher icon options: each is an activity-alias added to the manifest by scripts/aliases.py.
   private static final String[] ICONS = {"default", "bold", "gold", "goldbold"};
-  private static final String[] ALIAS = {"MainActivity", "IconBold", "IconGold", "IconGoldBold"};
+  private static final String[] ALIAS = {"IconDefault", "IconBold", "IconGold", "IconGoldBold"};
   private ComponentName alias(int i) { return new ComponentName(getContext().getPackageName(), getContext().getPackageName() + "." + ALIAS[i]); }
   private boolean aliasOn(int i) {
     int s = getContext().getPackageManager().getComponentEnabledSetting(alias(i));
