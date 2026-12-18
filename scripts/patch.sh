@@ -35,6 +35,7 @@ if 'android:name=".IconDefault"' not in s:
     open(p,'w',encoding='utf-8').write(s)
 print('icon aliases added')
 PY
+for F in ic_launcher_bold ic_launcher_gold ic_launcher_goldbold; do for D in android/app/src/main/res/mipmap-*; do [ -f $D/$F.png ] || { [ -f $D/ic_launcher.png ] && cp $D/ic_launcher.png $D/$F.png && echo "::warning::$F artwork missing, using the default icon instead"; }; done; done
 for D in android/app/src/main/res/mipmap-*; do for F in ic_launcher ic_launcher_bold ic_launcher_gold ic_launcher_goldbold; do [ -f $D/${F}_round.png ] || { [ -f $D/$F.png ] && cp $D/$F.png $D/${F}_round.png; }; done; done
 for N in IconDefault IconBold IconGold IconGoldBold; do grep -q "android:name=\".$N\"" "$MAN" || { echo "::error::Icon alias $N missing from the manifest"; exit 1; }; done
 for F in ic_launcher_bold ic_launcher_gold ic_launcher_goldbold; do [ -f android/app/src/main/res/mipmap-xxhdpi/$F.png ] || { echo "::error::Icon artwork $F missing (copy the icons/res folder from the zip)"; exit 1; }; done
