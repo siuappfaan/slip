@@ -147,6 +147,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .pdb{padding:7px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
 .padd{display:flex;align-items:center;gap:10px;color:var(--sel);padding:14px 6px;font-size:16px}.padd svg{width:20px;height:20px}
 .pg{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:14px 6px 4px}.pr.int{opacity:.6}.pr.int .pk{padding-top:2px}.pr.int .hint{padding:2px 0}
+
+.dc.ico{padding:6px 9px}.dc.ico.has{color:var(--sel);border-color:var(--sel)}
+.card{padding:10px 13px}.card b{font-size:15.5px;margin-bottom:3px}.card p{margin:0 0 6px;font-size:13.5px;line-height:1.4;max-height:2.8em}.card p:empty{display:none}
+.card small.cm{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:11.5px;line-height:1.3;margin-top:2px}
+.cm .cf{flex:none;max-width:46%;overflow:hidden;text-overflow:ellipsis}.cm .dot{width:6px;height:6px;margin-right:5px;vertical-align:1px}
+.cm .ctg{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--sel);opacity:.85}.cm .ct{margin-left:auto;flex:none}
+.grid.c .card small.cm .ctg{display:none}.grid.c .card{padding:11px 13px}
+#osys{flex:none;margin:4px 6px 0;padding:4px 0 2px;border-top:1px solid var(--line);max-height:42%;overflow-y:auto}#osys .gh{display:none}
 </style></head><body>
 <div id=app>
 <section class="tab on" id=t-notes>
@@ -163,7 +171,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 </section>
 <section class=tab id=t-org>
  <div class=ch><h1>Organise</h1><span class=sp></span><button class=ib2 onclick=newFolder() aria-label="New folder"><i data-ic=folderplus></i></button></div>
- <div class=seg id=seg data-v=f><button onclick="setOrg('f')">Folders</button><button onclick="setOrg('t')">Tags</button></div><div id=olist class=ol></div>
+ <div class=seg id=seg data-v=f><button onclick="setOrg('f')">Folders</button><button onclick="setOrg('t')">Tags</button></div><div id=olist class=ol></div><div id=osys></div>
 </section>
 <section class=tab id=t-more><div class=ch><h1>Settings</h1></div><div id=mlist class=ol></div><div id=ver></div></section>
 <button id=fab onclick=fabClick() aria-label="New"><i data-ic=plus></i><span id=fl class=lb></span></button>
@@ -177,7 +185,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 <div id=ed>
  <div class=eb><button class=ib2 onclick=goBack() aria-label="Back"><i data-ic=back></i></button><i data-ic=cloud></i><span id=st>Saved</span><span class=sp></span><button class=ib2 id=pvb onclick=togglePrev() aria-label="Reading or editing mode"></button><button class=ib2 onclick=colorSheet() aria-label="Note colour"><i data-ic=palette></i></button><button class=ib2 onclick=edMenu() aria-label="More options"><i data-ic=dots></i></button></div>
  <input id=ti placeholder=Title enterkeyhint=next oninput=sched() onkeydown="titleKey(event)">
- <div class=dr><button class=dc onclick=pickDate()><i data-ic=cal></i><span id=dtx></span></button><button class=ed onclick=info()><span id=etx></span></button><button class=dc id=prb onclick=propsSheet()><i data-ic=sliders></i><span id=ptx>Properties</span></button></div>
+ <div class=dr><button class=dc onclick=pickDate()><i data-ic=cal></i><span id=dtx></span></button><button class=ed onclick=info()><span id=etx></span></button><button class="dc ico" id=prb onclick=propsSheet() aria-label="Properties"><i data-ic=sliders></i></button></div>
  <div id=bd contenteditable=plaintext-only spellcheck=true autocapitalize=sentences role=textbox aria-multiline=true aria-label=Note oninput=sched()></div><div id=pv></div><div id=wc></div>
  <div id=wls></div>
  <div class=tb id=tb></div>
@@ -188,7 +196,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 <div id=sheet onclick="if(event.target==this)closeAll()"><div id=sh></div></div>
 <div id=wn>
  <div class=ch style="padding-left:0"><h1>What's new</h1><span class=sp></span><button class=ib2 id=th aria-label="Toggle dark or light mode"><svg class=i viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class=f d="M12 3a9 9 0 0 1 0 18z"/></svg></button></div>
- <div class=wnb><h3>__VER__</h3><ul><li>Note links work: tap a [[link]] to open that note, type [[ to pick a note, back returns to where you were, missing notes can be created</li><li>Properties: front matter is tucked into a Properties chip under the title, in the same format Obsidian uses</li><li>Tags can be assigned to a note and are saved in its front matter (typed #tags still count)</li><li>Selected text can be copied (long-press menu fixed, plus Copy / Cut buttons)</li><li>Swiping note cards is quicker and more reliable</li></ul>
+ <div class=wnb><h3>__VER__</h3><ul><li>Fixed tags in front matter showing up as a single letter (the stray #o)</li><li>Properties button is now just an icon; the panel shows Tags, Date and Colour first, and you can add your own properties (text, list, checkbox, number, date)</li><li>Properties saved in a template carry into new notes made from it</li><li>New optional toolbar button: copy selected text</li><li>Note cards show folder, tags and time along the bottom, and are tighter</li><li>Organise: Templates and Archive are pinned at the bottom of the Folders list</li></ul>
+ <h3>1.7.0</h3><ul><li>Note links work: tap a [[link]] to open that note, type [[ to pick a note, back returns to where you were, missing notes can be created</li><li>Properties: front matter is tucked into a Properties chip under the title, in the same format Obsidian uses</li><li>Tags can be assigned to a note and are saved in its front matter (typed #tags still count)</li><li>Selected text can be copied (long-press menu fixed)</li><li>Swiping note cards is quicker and more reliable</li></ul>
  <h3>1.6.1</h3><ul><li>Build fix, no changes to the app itself</li></ul>
  <h3>1.6.0</h3><ul><li>Live editing: tick boxes, bold, italics, headings and bullets are drawn as you type, with no markdown symbols in the way. The note stays plain markdown, so other apps read it fine</li><li>Ticking a checklist item moves it to a Completed group at the bottom, in the order you tick. Unticking returns it to the open items. Turn this off in Settings</li><li>App icon switching fixed in the build</li></ul>
  <h3>1.5.0</h3><ul><li>Archive: restore a note to the Inbox, or delete it for good (with a confirmation)</li><li>Folders can be archived, then restored or deleted from Archive</li><li>More swipe actions: colour, copy text, duplicate, pin, move</li><li>Clearer swipe settings, with labels on the swipe background</li><li>Drag a note over Move to folder and the folder list opens while you hold it</li><li>More room under the line you are typing in a checklist</li><li>Title tucks away while you scroll a long note</li><li>Checkboxes line up with the first line of an item</li><li>App icon switching repaired</li></ul>
@@ -357,7 +366,7 @@ async function walk(u,path,o){for(const f of await ls(u)){if(f.dir){const p=[...
 async function refresh(){const o={dirs:[],notes:[]};try{await walk(root,[{uri:root,name:'Inbox'}],o);
  const sy=[o.dirs.find(d=>d.parent==root&&d.name=='Archive'),o.dirs.find(d=>d.uri==LS.tpl)||o.dirs.find(d=>d.parent==root&&d.name=='Templates')].filter(Boolean),dm={},ar0=o.dirs.find(d=>d.parent==root&&d.name=='Archive');o.dirs.forEach(d=>{d.arch=sy.some(x=>d.path.some(p=>p.uri==x.uri));d.inArc=!!ar0&&d.path.some(p=>p.uri==ar0.uri);dm[d.uri]=d});
  await Promise.all(o.notes.map(async n=>{const k=n.uri+n.mtime;if(cache[k]===undefined){try{cache[k]=(await Saf.read({uri:n.uri})).text}catch(e){cache[k]=null}}
-  n.bad=cache[k]===null;const sp=splitFM(n.bad?'':cache[k]);n.fm=sp.fm;n.body=sp.body;n.tags=[...new Set([...tagsOf(sp.fm),...n.body.matchAll(/(?:^|\s)#([A-Za-z][\w\/-]*)/g)].map(m=>m[1]))];
+  n.bad=cache[k]===null;const sp=splitFM(n.bad?'':cache[k]);n.fm=sp.fm;n.body=sp.body;n.tags=[...new Set([...tagsOf(sp.fm),...[...n.body.matchAll(/(?:^|\s)#([A-Za-z][\w\/-]*)/g)].map(m=>m[1])])];
   n.pin=fget(sp.fm,'pinned')=='true';{const e=Date.parse(fget(sp.fm,'edited'));n.ed=isNaN(e)?n.mtime:e}n.color=fget(sp.fm,'color');n.created=fget(sp.fm,'created');const dt=fget(sp.fm,'date')||n.created.slice(0,10);n.day=/^\d{4}-\d\d-\d\d$/.test(dt)?dt:fmt(new Date(n.mtime),'YYYY-MM-DD');n.arch=!!(dm[n.dirUri]&&dm[n.dirUri].arch);n.inArc=!!(dm[n.dirUri]&&dm[n.dirUri].inArc)}));
  o.notes.forEach(n=>{const d=dm[n.dirUri];if(d)d.count++});all=o;_wt=null}catch(e){}render()}
 async function archiveDir(){const f=(await ls(root)).find(f=>f.dir&&f.name=='Archive');if(f)return f;
@@ -410,7 +419,7 @@ const dn=u=>(all.dirs.find(d=>d.uri==u)||{}).name,curArch=()=>!!(all.dirs.find(d
 const SWI={move:'move',archive:'archive',pin:'pin',color:'palette',copy:'clip',dup:'copy',none:'x'},SWL={move:'Move to folder',archive:'Archive',pin:'Pin / unpin',color:'Change colour',copy:'Copy text',dup:'Duplicate',none:'None'};
 const swA=k=>{const v=LS[k]||(k=='sr'?'move':'archive');return SWL[v]?v:'archive'};
 const swAct=(n,k)=>n.inArc?(k=='sr'?'restore':'del'):swA(k),swIc=a=>a=='restore'?'undo':a=='del'?'trash':SWI[a],swLb=a=>a=='restore'?'Restore':a=='del'?'Delete':a=='none'?'':SWL[a];
-const cards=L=>L.map((n,i)=>{const ix=all.notes.indexOf(n),f=(allMode||tagF||$('#q').value)?dn(n.dirUri):'',c=colorOf(n.color);return`<div class="cw${ani?' in':''}${selMode&&sel.has(n.uri)?' sel':''}" data-i=${ix}${n.inArc?' data-x=del':''} data-k="${esc(n.uri)}" style="animation-delay:${Math.min(i,8)*24}ms"><div class=sa><span>${ic(swIc(swAct(n,'sr')))}${swLb(swAct(n,'sr'))}</span><span>${ic(swIc(swAct(n,'sl')))}${swLb(swAct(n,'sl'))}</span></div><div class=card${c?` style="background:${c}"`:''} onclick="op(${ix})">${n.pin?`<span class=pn>${ic('pin')}</span>`:''}<b>${esc(n.title)}</b><p>${esc(n.body.replace(/^#+\s.*\n?/,'').replace(/^>\s*\[!\w+\][+-]?\s*/gm,'').replace(/^>\s?/gm,'').replace(/^\s*[-*]\s(\[.\]\s?)?/gm,'• ').trim().slice(0,140))}</p><small>${f?`<i class=dot></i>${esc(f)} · `:''}${when(n.ed)}</small></div><span class=sbd>${ic('tick')}</span></div>`}).join('');
+const cards=L=>L.map((n,i)=>{const ix=all.notes.indexOf(n),f=(allMode||tagF||$('#q').value)?dn(n.dirUri):'',c=colorOf(n.color);return`<div class="cw${ani?' in':''}${selMode&&sel.has(n.uri)?' sel':''}" data-i=${ix}${n.inArc?' data-x=del':''} data-k="${esc(n.uri)}" style="animation-delay:${Math.min(i,8)*24}ms"><div class=sa><span>${ic(swIc(swAct(n,'sr')))}${swLb(swAct(n,'sr'))}</span><span>${ic(swIc(swAct(n,'sl')))}${swLb(swAct(n,'sl'))}</span></div><div class=card${c?` style="background:${c}"`:''} onclick="op(${ix})">${n.pin?`<span class=pn>${ic('pin')}</span>`:''}<b>${esc(n.title)}</b><p>${esc(n.body.replace(/^#+\s.*\n?/,'').replace(/^>\s*\[!\w+\][+-]?\s*/gm,'').replace(/^>\s?/gm,'').replace(/^\s*[-*]\s(\[.\]\s?)?/gm,'• ').trim().slice(0,120))}</p><small class=cm><span class=cf><i class=dot></i>${esc(dn(n.dirUri)||'Inbox')}</span>${n.tags.length?`<span class=ctg>${n.tags.slice(0,3).map(t=>'#'+esc(t)).join(' ')}${n.tags.length>3?' +'+(n.tags.length-3):''}</span>`:''}<span class=ct>${when(n.ed)}</span></small></div><span class=sbd>${ic('tick')}</span></div>`}).join('');
 function listNotes(){const s=$('#q').value.toLowerCase(),inA=curArch();let L;
  if(s)L=all.notes.filter(n=>(inA||!n.arch)&&(n.title+n.body).toLowerCase().includes(s));else if(tagF)L=all.notes.filter(n=>!n.arch&&n.tags.includes(tagF));else if(allMode)L=all.notes.filter(n=>!n.arch);else return orderFolder(all.notes.filter(n=>n.dirUri==cur().uri),psOf(cur().uri));return L.sort(sortFn)}
 const snap=()=>new Map([...document.querySelectorAll('#grid .cw')].map(e=>[e.dataset.k,e.getBoundingClientRect()]));
@@ -471,9 +480,9 @@ function ordRename(ps,a,b){const l=ordGet(ps);if(l.includes(a))ordSet(ps,l.map(x
 const cT=n=>{const c=Date.parse(n.created);return isNaN(c)?(n.mtime||0):c};
 function orderFolder(L,ps){const ix=new Map(ordGet(ps).map((k,i)=>[k,i]));return[...L.filter(n=>!ix.has(n.title)).sort((a,b)=>cT(b)-cT(a)||b.mtime-a.mtime),...L.filter(n=>ix.has(n.title)).sort((a,b)=>ix.get(a.title)-ix.get(b.title))]}
 const reorderable=()=>T=='notes'&&!allMode&&!tagF&&!$('#q').value;
-function orgTree(pu){const f=FMt(),nn=c=>c+(c==1?' note':' notes');return kids(pu).map(d=>{const sub=kids(d.uri),open=!(f.x||{})[d.ps],c=(f.c||{})[d.ps],i=all.dirs.indexOf(d);
+function orgTree(pu,sys){const f=FMt(),nn=c=>c+(c==1?' note':' notes');return kids(pu).filter(d=>pu!=root||!!sys==isSys(d)).sort((a,b)=>sys?(+(b.name=='Templates'))-(+(a.name=='Templates')):0).map(d=>{const sub=kids(d.uri),open=!(f.x||{})[d.ps],c=(f.c||{})[d.ps],i=all.dirs.indexOf(d);
  return`<div class=fb data-p=${i}><div class=row onclick="goDir(${i})">${sub.length?`<button class="chev${open?' open':''}" onclick="event.stopPropagation();fold(${i})" aria-label="Expand or collapse">${ic('chev')}</button>`:'<span class=chev0></span>'}<span class=ib style="${c&&COL[c]?`background:${colorOf(c)};color:${COL[c][isLight()?0:1]}`:''}">${ic(iconFor(d))}</span><span>${esc(d.name)}<small>${nn(d.count)}${sub.length?` · ${sub.length} subfolder${sub.length>1?'s':''}`:''}</small></span><button class="ib2 sp2" onclick="event.stopPropagation();fMenu(${i})" aria-label="Folder options">${ic('dots')}</button><span class=gh>${ic('grip')}</span></div>${sub.length&&open?`<div class=fc>${orgTree(d.uri)}</div>`:''}</div>`}).join('')}
-function renderOrg(){$('#seg').dataset.v=org;const tc={};all.notes.forEach(n=>{if(!n.arch)n.tags.forEach(t=>tc[t]=(tc[t]||0)+1)});const nn=c=>c+(c==1?' note':' notes');
+function renderOrg(){$('#seg').dataset.v=org;{const so=$('#osys');so.innerHTML=org=='f'?orgTree(root,1):'';so.style.display=so.innerHTML?'':'none'}const tc={};all.notes.forEach(n=>{if(!n.arch)n.tags.forEach(t=>tc[t]=(tc[t]||0)+1)});const nn=c=>c+(c==1?' note':' notes');
  $('#olist').innerHTML=org=='f'?orgTree(root)||'<div class=empty>No folders yet. Tap the folder button to add one.</div>'
  :Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<button class=row onclick="byTag('${t}')"><span class=ib>${ic('tag')}</span><span>#${esc(t)}<small>${nn(c)}</small></span></button>`).join('')||'<div class=empty>No tags yet. Add tags from a note’s Properties.</div>'}
 const fold=i=>{const f=FMt(),d=all.dirs[i];f.x=f.x||{};if(f.x[d.ps])delete f.x[d.ps];else f.x[d.ps]=1;FMs(f);renderOrg()};
@@ -594,7 +603,7 @@ function indent(k){const b=$('#bd'),s=lineStart();if(k>0)put('  ',s,s);else{cons
 const calloutSheet=()=>sheet('Insert callout',Object.keys(CO).map(k=>[CO[k][2],CO[k][0],()=>ins(`\n> [!${k}] ${CO[k][0]}\n> `)]));
 const TB=[{id:'undo',l:'Undo',i:'undo',f:()=>edUndo()},{id:'redo',l:'Redo',i:'redo',f:()=>edRedo()},{id:'head',l:'Heading',i:'head',f:head},{id:'bold',l:'Bold',i:'bold',f:()=>wrap('**','**')},{id:'italic',l:'Italic',i:'italic',f:()=>wrap('*','*')},{id:'strike',l:'Strikethrough',i:'strike',f:()=>wrap('~~','~~')},{id:'hl',l:'Highlight',i:'hl',f:()=>wrap('==','==')},{id:'code',l:'Code',i:'code',f:()=>wrap('`','`')},
  {id:'check',l:'Checklist',i:'check',f:()=>pre('- [ ] ')},{id:'bullet',l:'Bullet list',i:'bullet',f:()=>pre('- ')},{id:'num',l:'Numbered list',i:'num',f:()=>pre('1. ')},{id:'quote',l:'Quote',i:'quote',f:()=>pre('> ')},{id:'callout',l:'Callout',i:'callout',f:calloutSheet},{id:'hr',l:'Divider',i:'hr',f:()=>ins('\n---\n')},{id:'link',l:'Link',i:'link',f:()=>wrap('[',']()')},{id:'wiki',l:'Note link',i:'wiki',f:()=>wikiTool()},
- {id:'table',l:'Table',i:'table',f:()=>ins('\n| A | B |\n| --- | --- |\n|  |  |\n')},{id:'tag',l:'Tag',i:'tag',f:()=>propsSheet(1)},{id:'clock',l:'Date and time',i:'clock',f:()=>ins(fmt(new Date(),'YYYY-MM-DD HH:mm'))},{id:'indent',l:'Indent',i:'indent',f:()=>indent(1)},{id:'outdent',l:'Outdent',i:'outdent',f:()=>indent(-1)}];
+ {id:'table',l:'Table',i:'table',f:()=>ins('\n| A | B |\n| --- | --- |\n|  |  |\n')},{id:'tag',l:'Tag',i:'tag',f:()=>propsSheet(1)},{id:'clock',l:'Date and time',i:'clock',f:()=>ins(fmt(new Date(),'YYYY-MM-DD HH:mm'))},{id:'copy',l:'Copy selected text',i:'clip',f:()=>copySel()},{id:'indent',l:'Indent',i:'indent',f:()=>indent(1)},{id:'outdent',l:'Outdent',i:'outdent',f:()=>indent(-1)}];
 const TBDEF=['undo','redo','head','bold','italic','check','bullet','quote','callout','link','wiki','tag','clock'];
 function tbConf(){let c=[];try{c=JSON.parse(LS.tb||'[]')}catch(e){}const ids=c.map(x=>x[0]);TB.forEach(t=>{if(!ids.includes(t.id))c.push([t.id,TBDEF.includes(t.id)?1:0])});return c.filter(x=>TB.some(t=>t.id==x[0]))}
 function renderTb(){$('#tb').innerHTML=tbConf().filter(x=>x[1]).map(x=>{const t=TB.find(a=>a.id==x[0]);return`<button class=ib2 data-t="${t.id}" aria-label="${t.l}">${ic(t.i)}</button>`}).join('')+`<button class=ib2 data-t=_ aria-label="Customise toolbar">${ic('sliders')}</button>`}
@@ -754,6 +763,7 @@ async function openLink(raw){const t=wikiTarget(raw);if(!t)return;clearTimeout(t
  const dir=note?note.dir:cur().uri;if(d0)linkNav.push(d0);clearTimeout(tm);edit({uri:null,name:'',dir},tpl(defBody||''));$('#ti').value=nm;sched();if(wasPrev)togglePrev()}
 async function backLink(){clearTimeout(tm);await run();const d=linkNav.pop();if(!d)return closeEd();const wasPrev=prev;if(await openDesc(d)){if(wasPrev)togglePrev()}else closeEd()}
 function wikiTool(){const v=getValue(),s0=BD.selectionStart,ls=lstart(v,s0),ne=v.indexOf('\n',s0),line=v.slice(ls,ne<0?v.length:ne),re=/\[\[([^\]\n]+?)\]\]/g;let m;while(m=re.exec(line)){const a=ls+m.index;if(s0>=a&&s0<=a+m[0].length)return openLink(m[1])}wrap('[[',']]')}
+function copySel(){const s0=BD.selectionStart,e0=BD.selectionEnd;if(s0==e0)return toast('Select some text first');navigator.clipboard.writeText(getValue().slice(s0,e0)).then(()=>toast('Copied'),()=>toast('Could not copy'))}
 let _wl=null,_wd=0,_wx=0,_wy=0;
 BD.addEventListener('pointerdown',e=>{const u=e.target.closest&&e.target.closest('u.wl'),ln=u&&lineOf(u);_wl=u&&!(ln&&ln.classList.contains('act'))?u.dataset.t:null;_wd=Date.now();_wx=e.clientX;_wy=e.clientY},true);
 BD.addEventListener('click',e=>{const t=_wl;_wl=null;if(t==null)return;if(Date.now()-_wd>450||Math.hypot(e.clientX-_wx,e.clientY-_wy)>10)return;openLink(t)});
@@ -764,20 +774,18 @@ const wlsShow=h=>{if(h===_wh)return;_wh=h;WLS.innerHTML=h;WLS.classList.toggle('
 const LNK=/\[\[([^\[\]|#\n]*)$/;
 function wlSuggest(){if(!note||prev||document.activeElement!==BD||!$('#ed').classList.contains('on'))return wlsShow('');
  const s0=BD.selectionStart,e0=BD.selectionEnd;
- if(s0!=e0)return wlsShow('<button data-a=copy>Copy</button><button data-a=cut>Cut</button><button data-a=all>Select all</button>');
+ if(s0!=e0)return wlsShow('');
  const v=getValue(),pre=v.slice(lstart(v,s0),s0),m=LNK.exec(pre);if(!m)return wlsShow('');
  const q=m[1].trim().toLowerCase();
  const L=all.notes.filter(n=>!n.bad&&!n.arch&&!(note.uri&&n.uri==note.uri)&&(!q||n.title.toLowerCase().includes(q))).sort((x,y)=>(+y.title.toLowerCase().startsWith(q))-(+x.title.toLowerCase().startsWith(q))||y.ed-x.ed).slice(0,8);
  wlsShow(L.length?L.map(n=>`<button data-a=ln data-t="${esc(n.title)}">${esc(n.title)}</button>`).join(''):'<span class=hint>No matching note</span>')}
 WLS.addEventListener('mousedown',e=>e.preventDefault());
 WLS.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,v=getValue(),s0=BD.selectionStart,e0=BD.selectionEnd;
- if(a=='ln'){const m=LNK.exec(v.slice(lstart(v,s0),s0));if(!m)return;const a0=s0-m[1].length,t=b.dataset.t,cl=v.slice(s0,s0+2)==']]';rep(t+(cl?'':']]'),a0,s0);if(cl)setSel(a0+t.length+2)}
- else if(a=='copy'||a=='cut'){const t=v.slice(s0,e0);navigator.clipboard.writeText(t).then(()=>{toast('Copied');if(a=='cut')rep('',s0,e0)},()=>toast('Could not copy'))}
- else if(a=='all')setSel(0,v.length)});
+ if(a=='ln'){const m=LNK.exec(v.slice(lstart(v,s0),s0));if(!m)return;const a0=s0-m[1].length,t=b.dataset.t,cl=v.slice(s0,s0+2)==']]';rep(t+(cl?'':']]'),a0,s0);if(cl)setSel(a0+t.length+2)}});
 BD.addEventListener('input',wlSuggest);document.addEventListener('selectionchange',wlSuggest);
 BD.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==BD)wlsShow('')},120));
 /* ---------- properties panel ---------- */
-const propBadge=()=>{const n=note?parseProps(note.fm).filter(p=>!p.int).length:0,e=$('#ptx');if(e)e.textContent=n?'Properties · '+n:'Properties'};
+const propBadge=()=>{const n=note?parseProps(note.fm).filter(p=>!p.int).length:0,e=$('#prb');if(e)e.classList.toggle('has',n>0)};
 const allTagList=()=>{const c={};all.notes.forEach(n=>n.tags.forEach(t=>c[t]=(c[t]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
 const sugHTML=q=>{q=cleanTag(q||'').toLowerCase();const have=new Set(flist(note.fm,'tags').map(x=>x.toLowerCase()));return allTagList().filter(t=>!have.has(t.toLowerCase())&&(!q||t.toLowerCase().includes(q))).slice(0,10).map(t=>`<button class="chp s" data-a=sg data-t="${esc(t)}">#${esc(t)}</button>`).join('')};
 function addTo(k,txt){const t=k=='tags',fm=note.fm,items=String(txt).split(',').map(x=>t?cleanTag(x):x.trim()).filter(Boolean);if(!items.length)return false;
@@ -791,6 +799,8 @@ async function pClick(e){const b=e.target.closest('button[data-a]');if(!b||!inPP
  else if(a=='del')fdel(fm,k);
  else if(a=='sg')addTo('tags',b.dataset.t);
  else if(a=='date'){closeAll();const p=parseProps(fm).find(x=>x.k==k),v=await datePicker(k,p?p.val:isoToday());if(v){fsetRaw(fm,k,v);propsDone(0)}propsSheet(0,1);return}
+ else if(a=='bdate'){closeAll();await pickDate();propsSheet(0,1);return}
+ else if(a=='bcol'){colorSheet();return}
  else if(a=='new'){closeAll();await newProp();return}
  else return;
  propsDone(1,a=='sg'||(a=='rm'&&k=='tags'))}
@@ -802,10 +812,12 @@ function pChange(e){const i=e.target;if(!inPP(e))return;
  if(i.dataset.kind=='num'&&v!==''&&!/^-?\d+(\.\d+)?$/.test(v)){toast('Enter a number');const p=parseProps(note.fm).find(x=>x.k==i.dataset.k);i.value=p?p.val:'';return}
  fsetRaw(note.fm,i.dataset.k,v);propsDone(0)}
 async function newProp(){const k=((await dialog({title:'New property',input:'',ph:'Name',ok:'Next'}))||'').replace(/[:\n]/g,'').trim();if(!k)return propsSheet(0,1);
- if(k.toLowerCase()!='tags'&&parseProps(note.fm).some(p=>p.k.toLowerCase()==k.toLowerCase())){toast('That property already exists');return propsSheet(0,1)}
- const v=await dialog({title:k,msg:'Value. Separate several with commas to make a list.',input:'',ph:'Value',ok:'Add'});if(v==null)return propsSheet(0,1);
- if(LISTK.includes(k.toLowerCase())||v.includes(','))addTo(k.toLowerCase()=='tags'?'tags':k,v);else fsetRaw(note.fm,k,v);propsDone(0);propsSheet(0,1)}
-function propsSheet(focusTags,keep){if(!note)return;const fm=note.fm,PL=parseProps(fm),user=PL.filter(p=>!p.int&&p.k!='tags'),ints=PL.filter(p=>p.int),tg=flist(fm,'tags');
+ const lk=k.toLowerCase();if(lk=='tags')return propsSheet(1,1);
+ if(parseProps(note.fm).some(p=>p.k.toLowerCase()==lk)){toast('That property already exists');return propsSheet(0,1)}
+ const mk=t=>{const fm=note.fm;fm.push(t=='list'?k+': []':t=='bool'?k+': false':t=='num'?k+': 0':t=='date'?k+': '+isoToday():k+':');propsDone(0);propsSheet(0,1,k)};
+ if(LISTK.includes(lk))return mk('list');
+ sheet('Type of “'+esc(k)+'”',[['edit','Text',()=>mk('text')],['tag','List',()=>mk('list')],['check','Checkbox',()=>mk('bool')],['sort','Number',()=>mk('num')],['cal','Date',()=>mk('date')]])}
+function propsSheet(focusTags,keep,fk){if(!note)return;const fm=note.fm,PL=parseProps(fm),user=PL.filter(p=>!p.int&&p.k!='tags'),ints=PL.filter(p=>p.int&&p.k!='date'&&p.k!='color'),tg=flist(fm,'tags');
  const chips=(k,a)=>a.map((t,x)=>`<span class=chp>${k=='tags'?'#':''}${esc(t)}<button data-a=rm data-k="${esc(k)}" data-x=${x} aria-label="Remove">${ic('x')}</button></span>`).join('');
  const icn=p=>({list:'tag',bool:'check',date:'cal',num:'sort'})[p.kind]||'edit';
  const row=(label,i,body,del,cls)=>`<div class="pr${cls||''}"><span class=pk>${ic(i)}<b>${esc(label)}</b></span><div class=pvl>${body}</div>${del?`<button class=prx data-a=del data-k="${esc(label)}" aria-label="Remove property">${ic('x')}</button>`:''}</div>`;
@@ -816,10 +828,10 @@ function propsSheet(focusTags,keep){if(!note)return;const fm=note.fm,PL=parsePro
   if(p.kind=='raw')return'<span class=hint>Complex value, edit it in Obsidian</span>';
   return`<input class=pi data-a=set data-k="${k}" data-kind=${p.kind} value="${esc(p.val)}" placeholder="Empty" autocomplete=off autocapitalize=none${p.kind=='num'?' inputmode=decimal':''}>`};
  const h=`<div class=hd></div><div class=sti>Properties</div><div class=pp><div class=pr><span class=pk>${ic('tag')}<b>Tags</b></span><div class=pvl>${chips('tags',tg)}<input class=pi id=ptag data-a=add data-k=tags placeholder="${tg.length?'Add':'Add a tag'}" enterkeyhint=done autocomplete=off autocapitalize=none></div></div><div class=sug id=psug>${sugHTML('')}</div>`
-  +user.map(p=>row(p.k,icn(p),val(p),1)).join('')+`<button class=padd data-a=new>${ic('plus')}Add property</button>`
+  +row('Date','cal',`<button class=pdb data-a=bdate>${esc(fmt(new Date(dayOf()+'T00:00'),'ddd, D MMM YYYY'))}</button>`)+row('Colour','palette',`<button class=pdb data-a=bcol>${fget(fm,'color')?`<i class=dot style="background:${DOT[fget(fm,'color')]||colorOf(fget(fm,'color'))}"></i>${esc(fget(fm,'color')[0].toUpperCase()+fget(fm,'color').slice(1))}`:'None'}</button>`)+user.map(p=>row(p.k,icn(p),val(p),1)).join('')+`<button class=padd data-a=new>${ic('plus')}Add property</button>`
   +(ints.length?`<div class=pg>Slip</div>`+ints.map(p=>row(p.k,'info',`<span class=hint>${esc(p.val||'')}</span>`,0,' int')).join(''):'')+`</div>`;
  const sh=$('#sh'),st=keep?sh.scrollTop:0;sh.innerHTML=h;sh.scrollTop=st;sh.onclick=pClick;sh.onchange=pChange;sh.oninput=pInput;sh.onkeydown=pKey;sheetOpen();
- if(focusTags)setTimeout(()=>{const i=$('#ptag');if(i)i.focus()},keep?30:330)}
+ if(focusTags)setTimeout(()=>{const i=$('#ptag');if(i)i.focus()},keep?30:330);if(fk&&fk!='tags')setTimeout(()=>{const i=[...sh.querySelectorAll('input[data-k]')].find(x=>x.dataset.k==fk);if(i)i.focus()},keep?60:330)}
 if(LS.tb&&LS.tbw!='1'){try{const c=JSON.parse(LS.tb).map(x=>x[0]=='wiki'?[x[0],1]:x);LS.tb=JSON.stringify(c)}catch(e){}LS.tbw='1'}
 /* checklist ordering: ticking moves an item to the bottom of its list (so the ticked ones sit together in the order you ticked them); unticking puts it back after the last open item */
 const ckRe=/^\s*[-*+]\s\[(.)\]/,ckInd=l=>l.replace(/\t/g,'    ').match(/^ */)[0].length,ckIs=l=>ckRe.test(l),ckDone=l=>{const m=l.match(ckRe);return !!m&&(m[1]=='x'||m[1]=='X')},kid=l=>ckIs(l)||/^\s*[-*+]\s/.test(l);
