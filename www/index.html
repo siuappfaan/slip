@@ -123,7 +123,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 #selbar{position:fixed;left:0;right:0;top:0;z-index:12;display:flex;align-items:center;gap:2px;padding:var(--top) 8px 8px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .26s var(--e)}#selbar.on{transform:none}#selbar b{font:500 18px Roboto,system-ui;margin-left:6px;white-space:nowrap}#selbar .ib2{width:42px;flex:none}
 .ig{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:6px 14px 14px}.ig button{aspect-ratio:1;border-radius:16px;background:var(--bg);display:grid;place-items:center;border:1.5px solid transparent}.ig button.on{border-color:var(--sel);background:var(--pill)}
 .ss{padding:16px 20px 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500}.ss.dv{border-top:1px solid var(--line);margin-top:10px;padding-top:18px}.icp{width:48px;height:48px;border-radius:14px;flex:none}
-:root[data-ic=default],:root[data-ic=bold],:root[data-ic=sticky],:root[data-ic=stickydark]{--ac:#1f4e8c;--on:#d3e4ff}:root.light[data-ic=default],:root.light[data-ic=bold],:root.light[data-ic=sticky],:root.light[data-ic=stickydark]{--ac:#3f6fd6;--on:#fff}
+
 .row.hot{background:var(--pill)}.pkh{position:sticky;top:-10px;z-index:2;background:var(--card);padding-bottom:6px}#sheet.on #pkl .row{animation:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -193,7 +193,7 @@ kbd{font:500 11px Roboto,system-ui;border:1px solid var(--line);border-radius:6p
 .mn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.mn b{font-weight:500}.mn small{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}.tg3{color:var(--sel)}
 .mc7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center;font-size:13px}.mc7 i{font-style:normal;position:relative;padding:7px 0 11px;border-radius:10px}.mc7 .h{color:var(--mut);font-size:11px;padding:0 0 2px}
 .mc7 .d:after,.wk .d{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--sel)}.mc7 .t{background:var(--pill)}
-.ics{display:flex;gap:10px;justify-content:space-between}.il .icp{width:40px;height:40px;border-radius:11px}
+.ics{display:flex;gap:10px;justify-content:space-between}.il .icp{width:28px;height:28px;border-radius:8px}
 .mrow{display:flex;align-items:center;gap:12px;padding:8px 2px;font-size:14.5px}.mrow svg{width:20px;height:20px;color:var(--mut);flex:none}.mrow em{margin-left:auto;font-style:normal;color:var(--mut);font-size:13px}.mrow+.mrow{border-top:1px solid var(--line)}
 .tbm{display:flex;gap:2px;overflow:hidden}.tbm svg{flex:none;width:34px;height:34px;padding:7px;color:var(--tx)}.tbm svg:last-child{color:var(--sel)}
 .ph2{display:flex;gap:26px;justify-content:center;color:var(--mut)}.ph2 div{display:grid;justify-items:center;gap:6px;font-size:12.5px}.ph2 svg{width:44px;height:74px}
@@ -204,6 +204,7 @@ kbd{font:500 11px Roboto,system-ui;border:1px solid var(--line);border-radius:6p
 .swm{position:relative;border-radius:12px;overflow:hidden;background:#33503f}.swm .mn{transform:translateX(-62px);border-radius:12px}.swa{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:5px;font-size:12px;color:#d5efdd}.swa svg{width:18px;height:18px}
 .wh{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.4}.wh svg{width:16px;height:16px;flex:none}
 @media (prefers-reduced-motion:reduce){.sc,.ovl,.nvb,.dots button{transition:none}}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 14px 4px}.cg{display:grid;justify-items:center;gap:7px;padding:12px 4px 10px;border-radius:18px}.cg img{width:58px;height:58px;border-radius:15px}.cg span{font-size:13.5px}.cg.sel{background:var(--pill)}
 </style></head><body>
 <div id=app>
 <section class="tab on" id=t-notes>
@@ -254,7 +255,7 @@ kbd{font:500 11px Roboto,system-ui;border:1px solid var(--line);border-radius:6p
 </div>
 <div id=wn>
  <div class=ch style="padding-left:0"><h1 id=wnt>What's new</h1><span class=sp></span></div>
- <div class=wnb id=wnb><div class=wcur><h3>__VER__</h3><ul><li>Two new app icon choices: a light and a dark sticky note (Settings › Appearance › App icon)</li></ul></div><div class=wold><h3>1.9.1</h3><ul><li>The tours finish when you swipe past the last card, and each card has its own colour</li><li>What’s new now shows only the latest version. Hold the version number in Settings to see the full changelog</li></ul><h3>1.9.0</h3><ul><li>About Slip: a new page in Settings with Discover Slip and Little Slip Tips, two short card tours (swipe or use the buttons)</li><li>Choose whether your home page is All notes or the Inbox (Settings › Note-taking › Home page)</li><li>The folder shows on a note card only on All notes, and never for notes in the Inbox</li></ul>
+ <div class=wnb id=wnb><div class=wcur><h3>__VER__</h3><ul><li>The sticky note is now Slip’s icon, in nine colours that match your note colours</li><li>Settings › Appearance › App colour sets the + button and highlight colours, and the app icon follows it</li><li>The app icon switches between light and dark with your theme</li><li>The older icon designs are gone</li></ul></div><div class=wold><h3>1.10.0</h3><ul><li>Two new app icon choices: a light and a dark sticky note</li></ul><h3>1.9.1</h3><ul><li>The tours finish when you swipe past the last card, and each card has its own colour</li><li>What’s new now shows only the latest version. Hold the version number in Settings to see the full changelog</li></ul><h3>1.9.0</h3><ul><li>About Slip: a new page in Settings with Discover Slip and Little Slip Tips, two short card tours (swipe or use the buttons)</li><li>Choose whether your home page is All notes or the Inbox (Settings › Note-taking › Home page)</li><li>The folder shows on a note card only on All notes, and never for notes in the Inbox</li></ul>
  <h3>1.8.0</h3><ul><li>Fixed tags in front matter showing up as a single letter (the stray #o)</li><li>Properties button is now just an icon; the panel shows Tags, Date and Colour first, and you can add your own properties (text, list, checkbox, number, date)</li><li>Properties saved in a template carry into new notes made from it</li><li>New optional toolbar button: copy selected text</li><li>Note cards show tags and time along the bottom, and are tighter</li><li>Organise: Templates and Archive are pinned at the bottom of the Folders list</li></ul>
  <h3>1.7.0</h3><ul><li>Note links work: tap a [[link]] to open that note, type [[ to pick a note, back returns to where you were, missing notes can be created</li><li>Properties: front matter is tucked into a Properties chip under the title, in the same format Obsidian uses</li><li>Tags can be assigned to a note and are saved in its front matter (typed #tags still count)</li><li>Selected text can be copied (long-press menu fixed)</li><li>Swiping note cards is quicker and more reliable</li></ul>
  <h3>1.6.1</h3><ul><li>Build fix, no changes to the app itself</li></ul>
@@ -546,24 +547,32 @@ function renderOrg(){$('#seg').dataset.v=org;{const so=$('#osys');so.innerHTML=o
  :Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<button class=row onclick="byTag('${t}')"><span class=ib>${ic('tag')}</span><span>#${esc(t)}<small>${nn(c)}</small></span></button>`).join('')||'<div class=empty>No tags yet. Add tags from a note’s Properties.</div>'}
 const fold=i=>{const f=FMt(),d=all.dirs[i];f.x=f.x||{};if(f.x[d.ps])delete f.x[d.ps];else f.x[d.ps]=1;FMs(f);renderOrg()};
 function swSheet(k,t){sheet(t,Object.keys(SWL).map(v=>[SWI[v],SWL[v],()=>{LS[k]=v;ani=1;render()},'',{sel:swA(k)==v}]));$('#sh').insertAdjacentHTML('beforeend','<div class=sec style="padding:10px 20px 4px">Inside Archive, swiping right restores a note to the Inbox and swiping left deletes it (after you confirm).</div>')}
-const sbBot=()=>LS.sb!='t',ICONS=[['default','Blue','Thin line'],['bold','Blue bold','Thicker line'],['gold','Gold','Thin line'],['goldbold','Gold bold','Thicker line'],['sticky','Sticky note','Light background'],['stickydark','Sticky note dark','Dark background']],THN={dark:'Dark',light:'Light',system:'System'};
+const sbBot=()=>LS.sb!='t',ACCS=[['yellow','Yellow',45],['orange','Orange',24],['red','Red',0],['purple','Purple',268],['green','Green',140],['teal','Teal',178],['blue','Blue',217],['grey','Grey',217],['pink','Pink',332]],THN={dark:'Dark',light:'Light',system:'System'};
 const themeMode=()=>LS.theme=='light'||LS.theme=='system'?LS.theme:'dark';
 function isLight(){return document.documentElement.classList.contains('light')}
 const mq=matchMedia('(prefers-color-scheme: light)');
-function applyTheme(){const m=themeMode();document.documentElement.classList.toggle('light',m=='light'||(m=='system'&&mq.matches))}
+function applyTheme(){const m=themeMode();document.documentElement.classList.toggle('light',m=='light'||(m=='system'&&mq.matches));applyAccent();syncIcon()}
 mq.addEventListener&&mq.addEventListener('change',()=>{if(themeMode()=='system'){applyTheme();render()}});
-const applyAccent=()=>{document.documentElement.dataset.ic=LS.icon||'default'};
-function renderMore(){const nb=tbConf().filter(x=>x[1]).length,I=ICONS.find(x=>x[0]==(LS.icon||'default'))||ICONS[0],
+const accName=()=>ACCS.some(x=>x[0]==LS.acc)?LS.acc:'blue';
+function hsl(h,s,l){s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return'#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function accVars(c,light){const h=ACCS.find(x=>x[0]==c)[2],k=c=='grey'?.1:1;
+ if(c=='blue')return light?{ac:'#3f6fd6',on:'#fff',pill:'#dfe7f0',sel:'#8ab4f8',blue:'#4c8bf5'}:{ac:'#1f4e8c',on:'#d3e4ff',pill:'#3b4757',sel:'#8ab4f8',blue:'#4c8bf5'};
+ return light?{ac:hsl(h,66*k,52),on:c=='yellow'?'#2a2100':'#fff',pill:hsl(h,35*k,90),sel:hsl(h,89*k,72),blue:hsl(h,90*k,58)}:{ac:hsl(h,64*k,33),on:hsl(h,100*k,91),pill:hsl(h,20*k,29),sel:hsl(h,89*k,76),blue:hsl(h,90*k,61)}}
+function applyAccent(){const v=accVars(accName(),isLight()),st=document.documentElement.style;for(const k in v)st.setProperty('--'+k,v[k])}
+const iconKey=()=>accName()+'_'+(isLight()?'light':'dark');
+function syncIcon(){const n=iconKey(),P=Capacitor.Plugins.Icons;if(!P||LS.icn===n)return;P.setIcon({name:n}).then(()=>{LS.icn=n}).catch(()=>{})}
+function renderMore(){const nb=tbConf().filter(x=>x[1]).length,
  S=[['Note-taking',[['template','Default template',pickDef,LS.def?(LS.defn||'Selected'):'None'],['sliders','Editor toolbar',tbSheet,nb+' shown'],['swR','Swipe note right',()=>swSheet('sr','Swipe a note right'),SWL[swA('sr')]],['swL','Swipe note left',()=>swSheet('sl','Swipe a note left'),SWL[swA('sl')]],['check','Move ticked items to the bottom',()=>{LS.cksort=LS.cksort=='0'?'1':'0';if(note)renderAll(readLines());renderMore()},LS.cksort=='0'?'Off':'On'],['notes','Home page',homeSheet,homeAll()?'All notes':'Inbox'],['folder','Notes folder',choose,'']]],
- ['Appearance',[['half','Theme',themeSheet,THN[themeMode()]],['layout','Search bar position',barSheet,sbBot()?'Bottom':'Top'],['shapes','App icon',iconSheet,I[1]]]],
+ ['Appearance',[['half','Theme',themeSheet,THN[themeMode()]],['palette','App colour',colourSheet,ACCS.find(x=>x[0]==accName())[1]],['layout','Search bar position',barSheet,sbBot()?'Bottom':'Top']]],
  ['About',[['book','About Slip',openAbout,''],['info',"What's new",()=>showWn(0),'']]]],fn=[];
  $('#mlist').innerHTML=S.map(([t,l],si)=>`<div class="ss${si?' dv':''}">${t}</div>`+l.map(([i,n,f,v])=>{fn.push(f);return`<button class=row data-k=${fn.length-1}>${ic(i)}<span>${n}</span>${v?`<em>${esc(v)}</em>`:''}</button>`}).join('')).join('');
  $('#mlist').onclick=e=>{const b=e.target.closest('button');if(b)fn[b.dataset.k]()}}
 function applyBar(){const b=sbBot();$('#t-notes').classList.toggle('bot',b);$('#app').style.setProperty('--fb',b?'154px':'90px')}
 const barSheet=()=>sheet('Search bar position',[['search','Top',()=>{LS.sb='t';applyBar();render()},'',{sel:!sbBot()}],['search','Bottom',()=>{LS.sb='b';applyBar();render()},'',{sel:sbBot()}]]);
 const setTheme=m=>{LS.theme=m;applyTheme();render()},themeSheet=()=>sheet('Theme',[['f_moon','Dark',()=>setTheme('dark'),'',{sel:themeMode()=='dark'}],['f_sun','Light',()=>setTheme('light'),'',{sel:themeMode()=='light'}],['half','System',()=>setTheme('system'),'Follows your phone',{sel:themeMode()=='system'}]]);
-function iconSheet(){const c=LS.icon||'default';$('#sh').innerHTML=`<div class=hd></div><div class=sti>App icon</div>`+ICONS.map(([k,n,d],i)=>`<button class="row${k==c?' sel':''}" data-n="${k}" style="--n:${i}"><img class=icp src="ic-${k}.png" alt=""><span>${n}<small>${d}</small></span></button>`).join('')+`<div class=sec style="padding:10px 20px 4px">The + button follows the icon colour. Your launcher may need a moment, or the home-screen shortcut re-added, after a change.</div>`;
- $('#sh').onclick=async e=>{const b=e.target.closest('[data-n]');if(!b)return;closeAll();const k=b.dataset.n;if(k==c)return;try{await (Capacitor.Plugins.Icons||Saf).setIcon({name:k});LS.icon=k;applyAccent();render();toast('App icon changed')}catch(e){toast('Could not change the icon'+(e&&e.message?': '+e.message:''))}};sheetOpen()}
+function colourSheet(){const c=accName(),md=isLight()?'light':'dark';
+ $('#sh').innerHTML=`<div class=hd></div><div class=sti>App colour</div><div class=cgrid>`+ACCS.map(([k,n])=>`<button class="cg${k==c?' sel':''}" data-n="${k}"><img src="ic-${k}-${md}.png" alt=""><span>${n}</span></button>`).join('')+`</div><div class=sec style="padding:10px 20px 4px">Colours the + button and highlights, and gives Slip a matching app icon. The icon follows light and dark mode. Your launcher may need a moment to update.</div>`;
+ $('#sh').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;closeAll();const k=b.dataset.n;if(k==c)return;LS.acc=k;applyAccent();syncIcon();render();toast('App colour: '+ACCS.find(x=>x[0]==k)[1])};sheetOpen()}
 async function openTemplates(){let u=LS.tpl;if(u){try{await ls(u)}catch(e){u=null;delete LS.tpl}}
  if(!u){try{const f=(await ls(root)).find(f=>f.dir&&f.name=='Templates');if(f)u=LS.tpl=f.uri}catch(e){}}
  if(!u)return tplAsk(()=>openTemplates());
@@ -903,12 +912,12 @@ const IL={
  search:()=>`<div class=il><div class=mp>${ic('search')}<span>Call the plumber</span><kbd>Enter</kbd></div><div class=cap>Nothing matches, so Enter starts a note with those words.</div></div>`,
  folders:()=>`<div class=il><div class=chs><span class="chip on">${ic('folder')}Inbox</span><span class=chip>Work</span><span class=chip>Home</span></div><div class=mn style="margin-top:10px"><b>Plan the week</b><small><span class=tg3>#ideas</span> · Today</small></div></div>`,
  cal:()=>`<div class=il><div class=mc7>${'MTWTFSS'.split('').map(x=>`<i class=h>${x}</i>`).join('')}${[8,9,10,11,12,13,14,15,16,17,18,19,20,21].map(n=>`<i class="${n==14?'t':''}${[9,12,14,18].includes(n)?' d':''}">${n}</i>`).join('')}</div><div class=cap>A dot marks a day with notes.</div></div>`,
- you:()=>`<div class=il><div class=ics>${['default','bold','gold','goldbold','sticky','stickydark'].map(k=>`<img class=icp src="ic-${k}.png" alt="">`).join('')}</div><div class=chs style="margin-top:10px"><span class=chip>${ic('f_moon')}Dark</span><span class=chip>${ic('f_sun')}Light</span><span class=chip>${ic('half')}System</span></div></div>`,
+ you:()=>`<div class=il><div class=ics>${ACCS.map(a=>`<img class=icp src="ic-${a[0]}-${isLight()?'light':'dark'}.png" alt="">`).join('')}</div><div class=chs style="margin-top:10px"><span class=chip>${ic('f_moon')}Dark</span><span class=chip>${ic('f_sun')}Light</span><span class=chip>${ic('half')}System</span></div></div>`,
  swipe:()=>`<div class=il>${mrow('swR','Swipe note right','Move to folder')}${mrow('swL','Swipe note left','Archive')}</div>`,
  tpl:()=>`<div class=il>${mrow('template','Default template','Daily')}<div class=cap>{{date}} and {{time}} are filled in for you.</div></div>`,
  tb:()=>`<div class=il><div class=tbm>${['undo','redo','head','bold','italic','check','bullet','quote','callout'].map(i=>ic(i)).join('')}${ic('sliders')}</div><div class=cap>The last button opens the customise list.</div></div>`,
  bar:()=>`<div class=il><div class=ph2>${[['Top',1],['Bottom',0]].map(([t,u])=>`<div><svg viewBox="0 0 60 100" aria-hidden="true"><rect x="4" y="2" width="52" height="96" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="${u?10:80}" width="38" height="9" rx="4.5" fill="currentColor"/></svg><span>${t}</span></div>`).join('')}</div></div>`,
- theme:()=>`<div class=il>${mrow('half','Theme','System')}${mrow('shapes','App icon','Blue')}</div>`,
+ theme:()=>`<div class=il>${mrow('half','Theme','System')}${mrow('palette','App colour','Blue')}</div>`,
  md:()=>`<div class=il>${MD('# A heading','<b class=hd2>A heading</b>')}${MD('**bold** and *italic*','<b>bold</b> and <i>italic</i>')}${MD('&gt; a quote','<span class=bq>a quote</span>')}${MD('&gt; [!tip] A callout','<span class=co2>A callout</span>')}</div>`,
  lists:()=>`<div class=il>${MD('- a bullet','• a bullet')}${MD('1. a number','1. a number')}${MD('- [ ] a task','<span class=ck2></span>a task')}</div>`,
  date:()=>`<div class=il><div class=wk>${[['M',0],['T',1],['W',0],['T',1],['F',0],['S',0],['S',0]].map(([l,d],i)=>`<span class="${i==3?'t':''}">${l}<i class="${d?'d':''}"></i></span>`).join('')}</div><div class=cap>Tap a day to see what you wrote.</div></div>`,
@@ -919,19 +928,19 @@ const TOURS={
   {i:'search',h:'Capture without interruption',d:'The search bar is also the quickest way to start a note. Type to find what you already have. If nothing matches, press Enter and Slip opens a new note with your words in it. The + button is there too, for when you’d rather start with a blank page.',il:'search'},
   {i:'folder',h:'Keep things organised',d:'Sort notes into folders, and folders inside folders, with their own colours and icons. Drag a note onto a folder to move it, pin the ones you want close, and add tags to find things across folders. They’re there when you want them, and easy to ignore when you don’t.',il:'folders'},
   {i:'cal',h:'Find your notes in time',d:'The Calendar puts a dot on every day that has a note. Tap a day to see what you wrote, move between months, and start a new note for that date. Every note also keeps its own date, which you can change.',il:'cal'},
-  {i:'sliders',h:'Make Slip yours',d:'Choose a dark, light or system theme and an app icon you like. Decide what each swipe does, which buttons sit in the editor toolbar, and whether the search bar lives at the top or the bottom. A handful of simple choices, not a settings maze.',il:'you'}]},
+  {i:'sliders',h:'Make Slip yours',d:'Choose a dark, light or system theme, then one of nine colours that tints Slip and its app icon. Decide what each swipe does, which buttons sit in the editor toolbar, and whether the search bar lives at the top or the bottom. A handful of simple choices, not a settings maze.',il:'you'}]},
  t:{t:'Little Slip Tips',c:[
   {i:'swR',h:'Make swiping your own',d:'Swipe a note left or right for a quick action. You choose what each direction does: move it, archive it, pin it, change its colour, copy its text or duplicate it.',w:'Settings › Note-taking › Swipe note right / left',il:'swipe'},
   {i:'template',h:'Start with a template',d:'Pick a default template and every new note begins with its layout. Use {{date}}, {{time}} and {{title}} inside a template and Slip fills them in. Make one with Save as template in a note’s menu.',w:'Settings › Note-taking › Default template',il:'tpl'},
   {i:'sliders',h:'Make your toolbar yours',d:'Show only the editor buttons you use and drag them into the order you like. You can also tap the sliders button at the end of the toolbar.',w:'Settings › Note-taking › Editor toolbar',il:'tb'},
   {i:'layout',h:'Search where you like',d:'Keep the search bar at the bottom, within easy reach of your thumb, or move it to the top.',w:'Settings › Appearance › Search bar position',il:'bar'},
-  {i:'half',h:'A theme to suit you',d:'Dark, light, or follow your phone. You can also swap the app icon for another colour, and the + button follows it.',w:'Settings › Appearance › Theme, App icon',il:'theme'},
+  {i:'half',h:'A theme to suit you',d:'Dark, light, or follow your phone. Pick one of nine colours too. It tints the + button and highlights, and the app icon changes to match, light or dark to suit your theme.',w:'Settings › Appearance › Theme, App colour',il:'theme'},
   {i:'head',h:'A little Markdown',d:'Slip uses Markdown-style formatting and draws it as you type: headings, bold, italics, quotes and callouts. It covers the everyday formatting rather than all of Markdown. Your notes stay plain text files, so other apps can read them.',il:'md'},
   {i:'check',h:'Lists made easy',d:'Start a line with - for bullets, 1. for numbers or - [ ] for a checklist. Press Enter to carry the list on, and tap a tick box to complete it. Ticked items drop to the bottom, which you can turn off in Settings.',w:'Settings › Note-taking › Move ticked items to the bottom',il:'lists'},
   {i:'cal',h:'Your notes, by date',d:'Open the Calendar to see which days have notes and tap a day to read them. Tap the handle under the calendar to switch between month and week. Change a note’s own date from the date button at the top of the note.',il:'date'},
   {i:'archive',h:'Out of sight, not gone',d:'Archiving moves a note into the Archive folder instead of deleting it. Find it again with the archive button beside the folder chips, or at the bottom of Organise. From there you can restore a note to the Inbox, or delete it for good once you confirm.',il:'arch'}]}
 };
-function renderAbout(){const ico=LS.icon||'default';$('#abb').innerHTML=`<div class=abh><img class=ablg src="ic-${ico}.png" alt=""><h1>Slip</h1><p class=tg2>A little space for whatever comes to mind.</p></div>
+function renderAbout(){const ico=accName()+'-'+(isLight()?'light':'dark');$('#abb').innerHTML=`<div class=abh><img class=ablg src="ic-${ico}.png" alt=""><h1>Slip</h1><p class=tg2>A little space for whatever comes to mind.</p></div>
 <p class=abp>Thoughts don’t always arrive neatly organised. Slip gives them somewhere to land, whether they’re passing ideas, little reminders or something worth coming back to.</p>
 <p class="abp sub">A few simple tools help you sort, revisit and build on them, without getting in the way.</p>
 <button class="nvb d" data-t=d><span class=nvi>${ic('book')}</span><span class=nvt><b>Discover Slip</b><small>A short wander through the ideas behind Slip.</small></span>${ic('right')}</button>
@@ -1053,8 +1062,9 @@ try{AppP.addListener('backButton',goBack)}catch(e){}
 document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=ic(e.dataset.ic));
 const V=$('#ver');V.textContent='v'+VER;
 holdVer(V);
-applyTheme();applyAccent();
-try{(Capacitor.Plugins.Icons||Saf).getIcon().then(r=>{if(r&&r.name&&r.name!=(LS.icon||'default')){LS.icon=r.name;applyAccent();renderMore()}}).catch(()=>{})}catch(e){}
+if(!LS.acc)LS.acc=({gold:'yellow',goldbold:'yellow'})[LS.icon]||'blue';
+applyTheme();
+try{Capacitor.Plugins.Icons.getIcon().then(r=>{if(r&&r.name){LS.icn=r.name;syncIcon()}}).catch(()=>{})}catch(e){}
 applyLayout();loadDef();applyBar();renderTb();updateFab();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&root&&!$('#ed').classList.contains('on'))refresh()});
 if(root){stack=[{uri:root,name:'Inbox'}];(async()=>{if(!LS.tpl){try{const t=(await ls(root)).find(f=>f.dir&&f.name=='Templates');if(t)LS.tpl=t.uri}catch(e){}}refresh()})()}else{$('#setup').style.display='flex';render()}

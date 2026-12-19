@@ -13,25 +13,29 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "Icons")
 public class IconPlugin extends Plugin {
-  private static final String[][] ICONS = {
-    {"default", "IconDefault"}, {"bold", "IconBold"}, {"gold", "IconGold"}, {"goldbold", "IconGoldBold"},
-    {"sticky", "IconSticky"}, {"stickydark", "IconStickyDark"}
-  };
-  private ComponentName cn(String alias) {
-    return new ComponentName(getContext().getPackageName(), "__APPID__." + alias);
+  private static final String[] COLORS = {"yellow", "orange", "red", "purple", "green", "teal", "blue", "grey", "pink"};
+  private static final String[] MODES = {"light", "dark"};
+  private static String cap(String s) { return s.substring(0, 1).toUpperCase() + s.substring(1); }
+  private ComponentName cn(String color, String mode) {
+    return new ComponentName(getContext().getPackageName(), "__APPID__.Icon" + cap(color) + cap(mode));
   }
   @PluginMethod
   public void setIcon(PluginCall call) {
     String name = call.getString("name");
-    String target = null;
-    for (String[] i : ICONS) { if (i[0].equals(name)) target = i[1]; }
-    if (target == null) { call.reject("Unknown icon"); return; }
+    String[] parts = name == null ? new String[0] : name.split("_");
+    String tc = null, tm = null;
+    if (parts.length == 2) {
+      for (String c : COLORS) { if (c.equals(parts[0])) tc = c; }
+      for (String m : MODES) { if (m.equals(parts[1])) tm = m; }
+    }
+    if (tc == null || tm == null) { call.reject("Unknown icon"); return; }
     PackageManager pm = getContext().getPackageManager();
     try {
-      pm.setComponentEnabledSetting(cn(target), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
-      for (String[] i : ICONS) {
-        if (!i[1].equals(target)) {
-          pm.setComponentEnabledSetting(cn(i[1]), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+      pm.setComponentEnabledSetting(cn(tc, tm), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+      for (String c : COLORS) {
+        for (String m : MODES) {
+          if (c.equals(tc) && m.equals(tm)) continue;
+          pm.setComponentEnabledSetting(cn(c, m), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
         }
       }
       call.resolve();
@@ -42,9 +46,11 @@ public class IconPlugin extends Plugin {
   @PluginMethod
   public void getIcon(PluginCall call) {
     PackageManager pm = getContext().getPackageManager();
-    String found = "default";
-    for (String[] i : ICONS) {
-      if (pm.getComponentEnabledSetting(cn(i[1])) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) { found = i[0]; break; }
+    String found = "blue_dark";
+    for (String c : COLORS) {
+      for (String m : MODES) {
+        if (pm.getComponentEnabledSetting(cn(c, m)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) { found = c + "_" + m; }
+      }
     }
     JSObject r = new JSObject();
     r.put("name", found);
@@ -73,21 +79,27 @@ MAN=android/app/src/main/AndroidManifest.xml
 python3 - "$MAN" <<'PY'
 import re,sys
 p=sys.argv[1];s=open(p,encoding='utf-8').read()
-if 'android:name=".IconDefault"' not in s:
+if 'android:name=".IconBlueDark"' not in s:
     m=re.search(r'<activity\b(?:(?!</activity>).)*?android:name="\.MainActivity"(?:(?!</activity>).)*?</activity>',s,re.S)
     if not m: sys.exit('MainActivity not found in manifest')
     a=m.group(0)
     a2=re.sub(r'\s*<intent-filter>(?:(?!</intent-filter>).)*?android\.intent\.category\.LAUNCHER(?:(?!</intent-filter>).)*?</intent-filter>','',a,flags=re.S)
     if a2==a: sys.exit('LAUNCHER entry not found')
     s=s.replace(a,a2);al=''
-    for n,r,on in(('IconDefault','ic_launcher','true'),('IconBold','ic_launcher_bold','false'),('IconGold','ic_launcher_gold','false'),('IconGoldBold','ic_launcher_goldbold','false'),('IconSticky','ic_launcher_sticky','false'),('IconStickyDark','ic_launcher_stickydark','false')):
+    for n,r,on in [('Icon'+c.capitalize()+m.capitalize(),'ic_launcher_%s_%s'%(c,m),'true' if (c,m)==('blue','dark') else 'false') for c in 'yellow orange red purple green teal blue grey pink'.split() for m in ('light','dark')]:
         al+='\n        <activity-alias android:name=".%s" android:targetActivity=".MainActivity" android:enabled="%s" android:exported="true" android:icon="@mipmap/%s" android:roundIcon="@mipmap/%s_round" android:label="@string/app_name">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n                <category android:name="android.intent.category.LAUNCHER" />\n            </intent-filter>\n        </activity-alias>\n'%(n,on,r,r)
     i=s.rindex('</application>');s=s[:i]+al+'    '+s[i:]
     open(p,'w',encoding='utf-8').write(s)
 print('icon aliases added')
 PY
-for F in ic_launcher_bold ic_launcher_gold ic_launcher_goldbold ic_launcher_sticky ic_launcher_stickydark; do for D in android/app/src/main/res/mipmap-*; do [ -f $D/$F.png ] || { [ -f $D/ic_launcher.png ] && cp $D/ic_launcher.png $D/$F.png && echo "::warning::$F artwork missing, using the default icon instead"; }; done; done
-for D in android/app/src/main/res/mipmap-*; do for F in ic_launcher ic_launcher_bold ic_launcher_gold ic_launcher_goldbold ic_launcher_sticky ic_launcher_stickydark; do [ -f $D/${F}_round.png ] || { [ -f $D/$F.png ] && cp $D/$F.png $D/${F}_round.png; }; done; done
-for N in IconDefault IconBold IconGold IconGoldBold IconSticky IconStickyDark; do grep -q "android:name=\".$N\"" "$MAN" || { echo "::error::Icon alias $N missing from the manifest"; exit 1; }; done
-for F in ic_launcher_bold ic_launcher_gold ic_launcher_goldbold ic_launcher_sticky ic_launcher_stickydark; do [ -f android/app/src/main/res/mipmap-xxhdpi/$F.png ] || { echo "::error::Icon artwork $F missing (copy the icons/res folder from the zip)"; exit 1; }; done
-for F in ic_launcher_bold_round ic_launcher_gold_round ic_launcher_goldbold_round ic_launcher_sticky_round ic_launcher_stickydark_round; do [ -f android/app/src/main/res/mipmap-xxhdpi/$F.png ] || { echo "::error::Icon artwork $F missing"; ls android/app/src/main/res/mipmap-xxhdpi; exit 1; }; done
+cap() { echo "$(echo ${1:0:1} | tr a-z A-Z)${1:1}"; }
+for C in yellow orange red purple green teal blue grey pink; do
+  for M in light dark; do
+    N="ic_launcher_${C}_${M}"
+    grep -q "android:name=\".Icon$(cap $C)$(cap $M)\"" "$MAN" || { echo "::error::Icon alias Icon$(cap $C)$(cap $M) missing from the manifest"; exit 1; }
+    for S in "" _round _foreground; do
+      [ -f android/app/src/main/res/mipmap-xxhdpi/$N$S.png ] || { echo "::error::Icon artwork $N$S missing (replace the whole icons folder with the one from the zip)"; exit 1; }
+    done
+  done
+done
+for F in ic_launcher ic_launcher_round ic_launcher_foreground ic_launcher_mono; do [ -f android/app/src/main/res/mipmap-xxhdpi/$F.png ] || { echo "::error::Icon artwork $F missing (replace the whole icons folder with the one from the zip)"; exit 1; }; done
