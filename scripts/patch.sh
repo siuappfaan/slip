@@ -59,12 +59,60 @@ public class IconPlugin extends Plugin {
 }
 J
 sed -i "s/__APPID__/$APPID/g" $P/IconPlugin.java
+cat > $P/ShareInPlugin.java <<'J'
+package __APPID__;
+import android.content.Intent;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+@CapacitorPlugin(name = "ShareIn")
+public class ShareInPlugin extends Plugin {
+  private static ShareInPlugin inst = null;
+  private static boolean listening = false;
+  private static String pendingText = null;
+  private static String pendingSubject = null;
+  @Override
+  public void load() { inst = this; }
+  static void deliver(Intent i) {
+    if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
+    String t = i.getStringExtra(Intent.EXTRA_TEXT);
+    String s = i.getStringExtra(Intent.EXTRA_SUBJECT);
+    i.removeExtra(Intent.EXTRA_TEXT);
+    i.removeExtra(Intent.EXTRA_SUBJECT);
+    if (t == null && s == null) return;
+    if (inst != null && listening) { inst.fire(t, s); } else { pendingText = t; pendingSubject = s; }
+  }
+  private void fire(String t, String s) {
+    JSObject d = new JSObject();
+    d.put("text", t == null ? "" : t);
+    d.put("subject", s == null ? "" : s);
+    notifyListeners("shared", d, true);
+  }
+  @PluginMethod
+  public void ready(PluginCall call) {
+    listening = true;
+    JSObject r = new JSObject();
+    if (pendingText != null || pendingSubject != null) {
+      r.put("text", pendingText == null ? "" : pendingText);
+      r.put("subject", pendingSubject == null ? "" : pendingSubject);
+    }
+    pendingText = null;
+    pendingSubject = null;
+    call.resolve(r);
+  }
+}
+J
+sed -i "s/__APPID__/$APPID/g" $P/ShareInPlugin.java
 cat > $P/AppActivity.java <<J
 package $APPID;
+import android.content.Intent;
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
 public class AppActivity extends BridgeActivity {
-  @Override public void onCreate(Bundle b) { registerPlugin(SafPlugin.class); registerPlugin(IconPlugin.class); super.onCreate(b); }
+  @Override public void onCreate(Bundle b) { registerPlugin(SafPlugin.class); registerPlugin(IconPlugin.class); registerPlugin(ShareInPlugin.class); super.onCreate(b); ShareInPlugin.deliver(getIntent()); }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); ShareInPlugin.deliver(i); }
 }
 J
 cat > $P/MainActivity.java <<J
@@ -85,6 +133,12 @@ if 'android:name=".IconBlueDark"' not in s:
     a=m.group(0)
     a2=re.sub(r'\s*<intent-filter>(?:(?!</intent-filter>).)*?android\.intent\.category\.LAUNCHER(?:(?!</intent-filter>).)*?</intent-filter>','',a,flags=re.S)
     if a2==a: sys.exit('LAUNCHER entry not found')
+    a2=a2.replace('</activity>','''    <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>''',1)
     s=s.replace(a,a2);al=''
     for n,r,on in [('Icon'+c.capitalize()+m.capitalize(),'ic_launcher_%s_%s'%(c,m),'true' if (c,m)==('blue','dark') else 'false') for c in 'yellow orange red purple green teal blue grey pink'.split() for m in ('light','dark')]:
         al+='\n        <activity-alias android:name=".%s" android:targetActivity=".MainActivity" android:enabled="%s" android:exported="true" android:icon="@mipmap/%s" android:roundIcon="@mipmap/%s_round" android:label="@string/app_name">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n                <category android:name="android.intent.category.LAUNCHER" />\n            </intent-filter>\n        </activity-alias>\n'%(n,on,r,r)
@@ -92,6 +146,7 @@ if 'android:name=".IconBlueDark"' not in s:
     open(p,'w',encoding='utf-8').write(s)
 print('icon aliases added')
 PY
+grep -q 'android.intent.action.SEND' "$MAN" || { echo "::error::Share entry missing from the manifest"; exit 1; }
 cap() { echo "$(echo ${1:0:1} | tr a-z A-Z)${1:1}"; }
 for C in yellow orange red purple green teal blue grey pink; do
   for M in light dark; do
