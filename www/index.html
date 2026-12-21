@@ -212,7 +212,7 @@ kbd{font:500 11px Roboto,system-ui;border:1px solid var(--line);border-radius:6p
 #qsug{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 14px 8px;flex:none}#qsug.on{display:flex}
 #qsug button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:16px;padding:6px 12px;font-size:13.5px;color:var(--tx);background:var(--card)}#qsug svg{width:15px;height:15px}
 #t-notes.bot #qsug{order:3;padding:8px 14px 0}#t-notes.bot .sb{order:4}
-.binnote{column-span:all;color:var(--mut);font-size:13px;text-align:center;padding:2px 16px 10px}
+#bz{position:fixed;inset:0;z-index:50;background:#000a;display:none;place-items:center}#bz.on{display:grid}.bzc{width:min(300px,80vw);background:var(--card);border-radius:18px;padding:20px;box-shadow:0 14px 34px -12px #000}.bzm{font-size:15px;margin-bottom:14px;text-align:center}.bzb{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bzb i{display:block;height:100%;width:0;background:var(--sel);transition:width .2s}
 </style></head><body>
 <div id=app>
 <section class="tab on" id=t-notes>
@@ -261,9 +261,10 @@ kbd{font:500 11px Roboto,system-ui;border:1px solid var(--line);border-radius:6p
  <div class=stk id=stk></div>
  <div class=tnav><button class=ib2 id=tpv aria-label="Previous card"><i data-ic=left></i></button><div class=dots id=dots></div><button class=ib2 id=tnx aria-label="Next card"><i data-ic=right></i></button></div>
 </div>
+<div id=bz><div class=bzc><div id=bzm class=bzm></div><div class=bzb><i id=bzp></i></div></div></div>
 <div id=wn>
  <div class=ch style="padding-left:0"><h1 id=wnt>What's new</h1><span class=sp></span></div>
- <div class=wnb id=wnb><div class=wcur><h3>__VER__</h3><ul><li>Search by tag or folder: type #work or in:Ideas (mix with words), with suggestions as you type</li><li>Recently deleted: notes deleted from the Archive wait there for 30 days and can be restored</li><li>Share into Slip: share text or a link from any app to save it as a note in your Inbox</li></ul></div><div class=wold><h3>1.13.0</h3><ul><li>Links now work: [name](address) and plain web addresses are tappable in the editor and the read view, and the Link button puts the cursor where the address goes</li><li>Select text and paste a web address to turn it into a link</li><li>The read view now shows everything the editor does: bold and italic with underscores, strikethrough, highlight, nested bullets, numbered lists and code blocks</li><li>Headings in the read view now match the editor (the biggest heading was thin and tightly spaced)</li><li>Renaming a note to a name that already exists no longer clashes; files with a hidden byte-order mark open normally</li></ul><h3>1.12.0</h3><ul><li>Checklists: the cursor now sits where your text will start, and the tick circles match the text size and line up with it</li><li>Fixed checklists in the read view being centred and indented differently</li><li>Fixed the date picker and folder tray looking off after an earlier update</li><li>The app icon now changes when you leave the app, so changing the app colour no longer interrupts you</li><li>Removed the pop-up when changing the app colour</li></ul><h3>1.11.0</h3><ul><li>The sticky note is now Slip’s icon, in nine colours that match your note colours</li><li>Settings › Appearance › App colour sets the + button and highlight colours, and the app icon follows it</li><li>The app icon switches between light and dark with your theme</li><li>The older icon designs are gone</li></ul><h3>1.10.0</h3><ul><li>Two new app icon choices: a light and a dark sticky note</li></ul><h3>1.9.1</h3><ul><li>The tours finish when you swipe past the last card, and each card has its own colour</li><li>What’s new now shows only the latest version. Hold the version number in Settings to see the full changelog</li></ul><h3>1.9.0</h3><ul><li>About Slip: a new page in Settings with Discover Slip and Little Slip Tips, two short card tours (swipe or use the buttons)</li><li>Choose whether your home page is All notes or the Inbox (Settings › Note-taking › Home page)</li><li>The folder shows on a note card only on All notes, and never for notes in the Inbox</li></ul>
+ <div class=wnb id=wnb><div class=wcur><h3>__VER__</h3><ul><li>Select several lines and tap the checklist, bullet or quote button to turn them all into a list; tap again to turn them back into plain lines</li><li>Search by tag or folder: type #work or in:Ideas (mix with words), with suggestions as you type</li><li>Backup: Settings › Backup saves a zip of all your notes and settings wherever you choose, can restore one into a new folder, and can remind you now and then</li><li>Share into Slip: share text or a link from any app to save it as a note in your Inbox</li></ul></div><div class=wold><h3>1.13.0</h3><ul><li>Links now work: [name](address) and plain web addresses are tappable in the editor and the read view, and the Link button puts the cursor where the address goes</li><li>Select text and paste a web address to turn it into a link</li><li>The read view now shows everything the editor does: bold and italic with underscores, strikethrough, highlight, nested bullets, numbered lists and code blocks</li><li>Headings in the read view now match the editor (the biggest heading was thin and tightly spaced)</li><li>Renaming a note to a name that already exists no longer clashes; files with a hidden byte-order mark open normally</li></ul><h3>1.12.0</h3><ul><li>Checklists: the cursor now sits where your text will start, and the tick circles match the text size and line up with it</li><li>Fixed checklists in the read view being centred and indented differently</li><li>Fixed the date picker and folder tray looking off after an earlier update</li><li>The app icon now changes when you leave the app, so changing the app colour no longer interrupts you</li><li>Removed the pop-up when changing the app colour</li></ul><h3>1.11.0</h3><ul><li>The sticky note is now Slip’s icon, in nine colours that match your note colours</li><li>Settings › Appearance › App colour sets the + button and highlight colours, and the app icon follows it</li><li>The app icon switches between light and dark with your theme</li><li>The older icon designs are gone</li></ul><h3>1.10.0</h3><ul><li>Two new app icon choices: a light and a dark sticky note</li></ul><h3>1.9.1</h3><ul><li>The tours finish when you swipe past the last card, and each card has its own colour</li><li>What’s new now shows only the latest version. Hold the version number in Settings to see the full changelog</li></ul><h3>1.9.0</h3><ul><li>About Slip: a new page in Settings with Discover Slip and Little Slip Tips, two short card tours (swipe or use the buttons)</li><li>Choose whether your home page is All notes or the Inbox (Settings › Note-taking › Home page)</li><li>The folder shows on a note card only on All notes, and never for notes in the Inbox</li></ul>
  <h3>1.8.0</h3><ul><li>Fixed tags in front matter showing up as a single letter (the stray #o)</li><li>Properties button is now just an icon; the panel shows Tags, Date and Colour first, and you can add your own properties (text, list, checkbox, number, date)</li><li>Properties saved in a template carry into new notes made from it</li><li>New optional toolbar button: copy selected text</li><li>Note cards show tags and time along the bottom, and are tighter</li><li>Organise: Templates and Archive are pinned at the bottom of the Folders list</li></ul>
  <h3>1.7.0</h3><ul><li>Note links work: tap a [[link]] to open that note, type [[ to pick a note, back returns to where you were, missing notes can be created</li><li>Properties: front matter is tucked into a Properties chip under the title, in the same format Obsidian uses</li><li>Tags can be assigned to a note and are saved in its front matter (typed #tags still count)</li><li>Selected text can be copied (long-press menu fixed)</li><li>Swiping note cards is quicker and more reliable</li></ul>
  <h3>1.6.1</h3><ul><li>Build fix, no changes to the app itself</li></ul>
@@ -367,7 +368,7 @@ const yq=v=>/^[\s\-?:,\[\]{}#&*!|>'"%@`]|:\s|\s#|:$|\s$/.test(v)?'"'+v.replace(/
 function fsetList(fm,k,a){const i=fkIdx(fm,k),L=a.length?[k+':',...a.map(x=>'  - '+yq(x))]:[];if(i>=0)fm.splice(i,fEnd(fm,i)-i,...L);else if(L.length)fm.push(...L)}
 function fsetRaw(fm,k,v){const i=fkIdx(fm,k),l=k+':'+(v===''?'':' '+yq(v));if(i>=0)fm.splice(i,fEnd(fm,i)-i,l);else fm.push(l)}
 function fdel(fm,k){const i=fkIdx(fm,k);if(i>=0)fm.splice(i,fEnd(fm,i)-i)}
-const INT=['created','edited','date','pinned','color','counter','deleted','deleted_from'],LISTK=['tags','aliases','cssclasses','cssclass'];
+const INT=['created','edited','date','pinned','color','counter'],LISTK=['tags','aliases','cssclasses','cssclass'];
 function parseProps(fm){const o=[];let i=0;while(i<fm.length){const m=fm[i].match(/^([^\s#:\-][^:]*?):(?:\s+(.*)|\s*)$/);if(!m){i++;continue}const e=fEnd(fm,i),k=m[1].trim(),v=(m[2]||'').trim();let kind='text',val=v;
   if(e>i+1)kind=!v&&fm.slice(i+1,e).every(x=>/^\s*-(\s|$)/.test(x))?'list':'raw';
   else if(LISTK.includes(k)||(v[0]=='['&&v.endsWith(']')))kind='list';
@@ -445,10 +446,10 @@ function sortable(root,itemSel,handleSel,cb){let S=null;
  root.addEventListener('touchend',()=>{if(!S)return;const s=S;S=null;s.it.classList.remove('mv');s.sibs.forEach(r=>r.style.transform='');if(s.from!=s.to)cb(s.sibs,s.from,s.to)})}
 async function walk(u,path,o){for(const f of await ls(u)){if(f.dir){const p=[...path,{uri:f.uri,name:f.name}];o.dirs.push({...f,parent:u,path:p,ps:p.slice(1).map(x=>x.name).join('/'),count:0});await walk(f.uri,p,o)}else if(/\.md$/i.test(f.name))o.notes.push({...f,dirUri:u,title:f.name.replace(/\.md$/i,'')})}}
 async function refresh(){const o={dirs:[],notes:[]};try{await walk(root,[{uri:root,name:'Inbox'}],o);
- const sy=[o.dirs.find(d=>d.parent==root&&d.name=='Archive'),o.dirs.find(d=>d.parent==root&&d.name==BIN),o.dirs.find(d=>d.uri==LS.tpl)||o.dirs.find(d=>d.parent==root&&d.name=='Templates')].filter(Boolean),dm={},ar0=o.dirs.find(d=>d.parent==root&&d.name=='Archive'),bn0=o.dirs.find(d=>d.parent==root&&d.name==BIN);o.dirs.forEach(d=>{d.arch=sy.some(x=>d.path.some(p=>p.uri==x.uri));d.inBin=!!bn0&&d.path.some(p=>p.uri==bn0.uri);d.inArc=d.inBin||(!!ar0&&d.path.some(p=>p.uri==ar0.uri));dm[d.uri]=d});
+ const sy=[o.dirs.find(d=>d.parent==root&&d.name=='Archive'),o.dirs.find(d=>d.uri==LS.tpl)||o.dirs.find(d=>d.parent==root&&d.name=='Templates')].filter(Boolean),dm={},ar0=o.dirs.find(d=>d.parent==root&&d.name=='Archive');o.dirs.forEach(d=>{d.arch=sy.some(x=>d.path.some(p=>p.uri==x.uri));d.inArc=!!ar0&&d.path.some(p=>p.uri==ar0.uri);dm[d.uri]=d});
  await Promise.all(o.notes.map(async n=>{const k=n.uri+n.mtime;if(cache[k]===undefined){try{cache[k]=(await Saf.read({uri:n.uri})).text}catch(e){cache[k]=null}}
   n.bad=cache[k]===null;const sp=splitFM(n.bad?'':cache[k]);n.fm=sp.fm;n.body=sp.body;n.tags=[...new Set([...tagsOf(sp.fm),...[...n.body.matchAll(/(?:^|\s)#([A-Za-z][\w\/-]*)/g)].map(m=>m[1])])];
-  n.pin=fget(sp.fm,'pinned')=='true';{const e=Date.parse(fget(sp.fm,'edited'));n.ed=isNaN(e)?n.mtime:e}n.color=fget(sp.fm,'color');n.created=fget(sp.fm,'created');const dt=fget(sp.fm,'date')||n.created.slice(0,10);n.day=/^\d{4}-\d\d-\d\d$/.test(dt)?dt:fmt(new Date(n.mtime),'YYYY-MM-DD');n.arch=!!(dm[n.dirUri]&&dm[n.dirUri].arch);n.inArc=!!(dm[n.dirUri]&&dm[n.dirUri].inArc);n.inBin=!!(dm[n.dirUri]&&dm[n.dirUri].inBin)}));
+  n.pin=fget(sp.fm,'pinned')=='true';{const e=Date.parse(fget(sp.fm,'edited'));n.ed=isNaN(e)?n.mtime:e}n.color=fget(sp.fm,'color');n.created=fget(sp.fm,'created');const dt=fget(sp.fm,'date')||n.created.slice(0,10);n.day=/^\d{4}-\d\d-\d\d$/.test(dt)?dt:fmt(new Date(n.mtime),'YYYY-MM-DD');n.arch=!!(dm[n.dirUri]&&dm[n.dirUri].arch);n.inArc=!!(dm[n.dirUri]&&dm[n.dirUri].inArc)}));
  o.notes.forEach(n=>{const d=dm[n.dirUri];if(d)d.count++});all=o;_wt=null}catch(e){}render()}
 async function archiveDir(){const f=(await ls(root)).find(f=>f.dir&&f.name=='Archive');if(f)return f;
  if(!await dialog({title:'Create Archive folder?',msg:`Swiped notes are moved here instead of being deleted. ${NAME} never deletes your notes.`,ok:'Create'}))return null;
@@ -475,27 +476,16 @@ const archiveNote=n=>archiveNotes([n]);
 const copyText=t=>navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast('Could not copy'));
 function cycleColor(n){const ks=['',...Object.keys(COL)];metaMany([n],'color',ks[(ks.indexOf(n.color||'')+1)%ks.length])}
 const inArcDir=n=>{const d=all.dirs.find(x=>x.uri==n.dirUri);return !!(d&&d.inArc)};
-const isBinN=n=>{const d=all.dirs.find(x=>x.uri==n.dirUri);return !!(d&&d.inBin)};
-async function binDir(){const f=(await ls(root)).find(f=>f.dir&&f.name==BIN);if(f)return f;return{uri:(await Saf.create({parent:root,name:BIN,dir:true})).uri,name:BIN,dir:true}}
-async function stampNote(n,fn){const sp=splitFM((await Saf.read({uri:n.uri})).text);fn(sp.fm);await Saf.write({uri:n.uri,text:joinFM(sp.fm,sp.body)})}
-async function restoreNotes(ns){if(selMode)selEnd();let ok=0,where='Inbox';const fromBin=ns.some(isBinN);
- for(const n of ns){try{let dest=root;if(isBinN(n)){const sp=splitFM((await Saf.read({uri:n.uri})).text),from=fget(sp.fm,'deleted_from'),d=from&&all.dirs.find(x=>x.ps==from&&!x.inBin),ar=all.dirs.find(x=>x.parent==root&&x.name=='Archive');dest=d?d.uri:ar?ar.uri:root;where=d?d.name:ar?'Archive':'Inbox';await stampNote(n,fm=>{fdel(fm,'deleted');fdel(fm,'deleted_from')})}await mv(n,dest);ok++}catch(e){}}
- toast(ok?(ok>1?'Restored '+ok+' notes'+(fromBin?'':' to Inbox'):'Restored to '+where):'Could not restore');refresh()}
-/* notes are only ever removed from Archive: first into Recently deleted (kept 30 days), and only from there for good */
-async function deleteNotes(ns){ns=ns.filter(inArcDir);if(!ns.length)return;const one=ns.length==1,fromBin=ns.every(isBinN),what=one?'“'+ns[0].title+'”':ns.length+' notes';
- if(fromBin){if(!await dialog({title:one?'Delete this note for good?':'Delete '+ns.length+' notes for good?',msg:(one?what+' will be':'These notes will be')+' permanently deleted. This can’t be undone.',ok:'Delete',danger:1}))return;
-  if(selMode)selEnd();let ok=0;for(const n of ns){try{await Saf.remove({uri:n.uri});ok++}catch(e){}}toast(ok?(ok>1?ok+' notes deleted':'Note deleted'):'Could not delete');refresh();return}
- if(!await dialog({title:one?'Delete this note?':'Delete '+ns.length+' notes?',msg:(one?what+' moves':'These notes move')+' to Recently deleted and are removed for good after '+BIN_DAYS+' days.',ok:'Delete',danger:1}))return;
- if(selMode)selEnd();let bd;try{bd=await binDir()}catch(e){return toast('Could not create the Recently deleted folder')}
- const uris=[],now=new Date().toISOString();
- for(const n of ns){try{const from=psOf(n.dirUri);await stampNote(n,fm=>{fsetRaw(fm,'deleted',now);fsetRaw(fm,'deleted_from',from)});uris.push(await mv(n,bd.uri))}catch(e){}}
- if(!uris.length){toast('Could not delete');refresh();return}
- toast(uris.length>1?uris.length+' notes moved to Recently deleted':'Moved to Recently deleted','Undo',async()=>{await refresh();await restoreNotes(all.notes.filter(x=>uris.includes(x.uri)))});refresh()}
-async function purgeBin(){try{let c=0;const now=new Date().toISOString();for(const n of all.notes.filter(x=>x.inBin&&!x.bad)){const t=Date.parse(fget(n.fm,'deleted'));if(isNaN(t)){await stampNote(n,fm=>fsetRaw(fm,'deleted',now));continue}if(Date.now()-t>BIN_DAYS*864e5){try{await Saf.remove({uri:n.uri});c++}catch(e){}}}if(c)refresh()}catch(e){}}
-function openBin(){const i=all.dirs.findIndex(d=>d.parent==root&&d.name==BIN);i<0?toast('Nothing in Recently deleted'):goDir(i)}
+async function restoreNotes(ns){if(selMode)selEnd();let ok=0;for(const n of ns){try{await mv(n,root);ok++}catch(e){}}
+ toast(ok?(ok>1?'Restored '+ok+' notes to Inbox':'Restored to Inbox'):'Could not restore');refresh()}
+/* the only place anything is ever deleted: notes and folders that are already inside Archive, after a confirmation */
+async function deleteNotes(ns){ns=ns.filter(inArcDir);if(!ns.length)return;const one=ns.length==1;
+ if(!await dialog({title:one?'Delete this note?':'Delete '+ns.length+' notes?',msg:(one?'“'+ns[0].title+'” will be':'These notes will be')+' permanently deleted. This can’t be undone.',ok:'Delete',danger:1}))return;
+ if(selMode)selEnd();let ok=0;for(const n of ns){try{await Saf.remove({uri:n.uri});ordDel(psOf(n.dirUri),n.title);ok++}catch(e){}}
+ toast(ok?(ok>1?ok+' notes deleted':'Note deleted'):'Could not delete');refresh()}
 function forgetFolder(ps){const f=FMt();for(const m of['c','x','i','n','o']){const o=f[m]||{};for(const k of Object.keys(o))if(k==ps||k.startsWith(ps+'/'))delete o[k];f[m]=o}
  const pa=ps.includes('/')?ps.slice(0,ps.lastIndexOf('/')):'',nm=ps.split('/').pop();if(f.o[pa])f.o[pa]=f.o[pa].filter(x=>x!=nm);FMs(f)}
-function deleteFolder(d){if(!d.inArc||(d.parent==root&&(d.name=='Archive'||d.name==BIN)))return;
+function deleteFolder(d){if(!d.inArc||(d.parent==root&&d.name=='Archive'))return;
  const uris=new Set(all.dirs.filter(x=>x.path.some(p=>p.uri==d.uri)).map(x=>x.uri)),ns=all.notes.filter(n=>uris.has(n.dirUri)),c=ns.length,
  go=async keep=>{try{if(keep)for(const n of ns)await mv(n,root);await Saf.remove({uri:d.uri});forgetFolder(d.ps);toast(keep&&c?'Folder deleted, notes moved to Inbox':'Folder deleted')}catch(e){toast('Could not delete folder')}stack=[{uri:root,name:'Inbox'}];allMode=false;refresh()},
  sure=async()=>{if(await dialog({title:'Delete folder?',msg:'“'+d.name+'”'+(c?' and its '+c+' note'+(c>1?'s':''):'')+' will be permanently deleted. This can’t be undone.',ok:'Delete',danger:1}))go(false)};
@@ -545,8 +535,7 @@ function render(){const fl=!ani&&T=='notes'&&!$('#q').value?snap():null,L=listNo
  {const here=!allMode&&!tagF,ar=all.dirs.find(d=>d.parent==root&&d.name=='Archive'),tp=LS.tpl||(all.dirs.find(d=>d.parent==root&&d.name=='Templates')||{}).uri;
   $('#cfix').innerHTML=`<button class="chip sq${here&&tp&&cur().uri==tp?' on':''}" onclick="openTemplates()" aria-label="Templates">${ic('template')}</button><button class="chip sq${here&&ar&&cur().uri==ar.uri?' on':''}" onclick="openArchive()" aria-label="Archive">${ic('archive')}</button>`}
  const pin=L.filter(n=>n.pin),oth=L.filter(n=>!n.pin);
- const inBinView=!allMode&&!tagF&&!$('#q').value&&!!(all.dirs.find(d=>d.uri==cur().uri)||{}).inBin;
- $('#grid').innerHTML=(inBinView?`<div class=binnote>Notes here are deleted for good after ${BIN_DAYS} days.</div>`:'')+(L.length?(pin.length?`<div class=sec>Pinned</div><div class=mc>${cards(pin)}</div><div class=sec>Others</div><div class=mc>${cards(oth)}</div>`:`<div class=mc>${cards(L)}</div>`):$('#q').value.trim()?`<div class=empty>No notes match “${esc($('#q').value.trim())}”.<br>Press Enter to create a note with this text.</div>`:(inBinView?'<div class=empty>Nothing in Recently deleted.</div>':'<div class=empty>Nothing here yet. Tap + to capture a note.</div>'));
+ $('#grid').innerHTML=L.length?(pin.length?`<div class=sec>Pinned</div><div class=mc>${cards(pin)}</div><div class=sec>Others</div><div class=mc>${cards(oth)}</div>`:`<div class=mc>${cards(L)}</div>`):$('#q').value.trim()?`<div class=empty>No notes match “${esc($('#q').value.trim())}”.<br>Press Enter to create a note with this text.</div>`:'<div class=empty>Nothing here yet. Tap + to capture a note.</div>';
  renderCal();renderOrg();renderMore();if(selMode){if(selNotes().length)selUI();else selEnd()}if(fl)flip(fl);ani=0;qSuggest()}
 const isoToday=()=>fmt(new Date(),'YYYY-MM-DD'),dOf=k=>new Date(k+'T00:00');
 function gridStart(){const y=calM.getFullYear(),m=calM.getMonth();return new Date(y,m,1-(new Date(y,m,1).getDay()+6)%7)}
@@ -586,8 +575,8 @@ function datePicker(title,iso){return new Promise(res=>{const d=$('#dpk'),W=['M.
  d.onclick=e=>{if(e.target==d)done(null)};draw();d.classList.add('on')})}
 
 let _fk='',_fv={};const fIcons=()=>{if(LS.fold!==_fk){_fk=LS.fold;_fv=FMt().i||{}}return _fv};
-const iconFor=d=>{const c=fIcons()[d.ps];return c&&P[c]?c:d.parent==root&&d.name=='Archive'?'archive':d.parent==root&&d.name==BIN?'trash':d.parent==root&&d.name=='Templates'?'template':'folder'};
-const BIN='Recently deleted',BIN_DAYS=30,isSys=d=>d.parent==root&&(d.name=='Archive'||d.name=='Templates'||d.name==BIN);
+const iconFor=d=>{const c=fIcons()[d.ps];return c&&P[c]?c:d.parent==root&&d.name=='Archive'?'archive':d.parent==root&&d.name=='Templates'?'template':'folder'};
+const isSys=d=>d.parent==root&&(d.name=='Archive'||d.name=='Templates');
 /* manual note order, stored per folder in app settings (never in your files) */
 const ordGet=ps=>(FMt().n||{})[ps]||[];
 function ordSet(ps,l){const f=FMt();f.n=f.n||{};f.n[ps]=l;FMs(f)}
@@ -596,7 +585,7 @@ function ordRename(ps,a,b){const l=ordGet(ps);if(l.includes(a))ordSet(ps,l.map(x
 const cT=n=>{const c=Date.parse(n.created);return isNaN(c)?(n.mtime||0):c};
 function orderFolder(L,ps){const ix=new Map(ordGet(ps).map((k,i)=>[k,i]));return[...L.filter(n=>!ix.has(n.title)).sort((a,b)=>cT(b)-cT(a)||b.mtime-a.mtime),...L.filter(n=>ix.has(n.title)).sort((a,b)=>ix.get(a.title)-ix.get(b.title))]}
 const reorderable=()=>T=='notes'&&!allMode&&!tagF&&!$('#q').value;
-function orgTree(pu,sys){const f=FMt(),nn=c=>c+(c==1?' note':' notes');return kids(pu).filter(d=>pu!=root||!!sys==isSys(d)).sort((a,b)=>{const r=d=>d.name=='Templates'?0:d.name=='Archive'?1:2;return sys?r(a)-r(b):0}).map(d=>{const sub=kids(d.uri),open=!(f.x||{})[d.ps],c=(f.c||{})[d.ps],i=all.dirs.indexOf(d);
+function orgTree(pu,sys){const f=FMt(),nn=c=>c+(c==1?' note':' notes');return kids(pu).filter(d=>pu!=root||!!sys==isSys(d)).sort((a,b)=>sys?(+(b.name=='Templates'))-(+(a.name=='Templates')):0).map(d=>{const sub=kids(d.uri),open=!(f.x||{})[d.ps],c=(f.c||{})[d.ps],i=all.dirs.indexOf(d);
  return`<div class=fb data-p=${i}><div class=row onclick="goDir(${i})">${sub.length?`<button class="chev${open?' open':''}" onclick="event.stopPropagation();fold(${i})" aria-label="Expand or collapse">${ic('chev')}</button>`:'<span class=chev0></span>'}<span class=ib style="${c&&COL[c]?`background:${colorOf(c)};color:${COL[c][isLight()?0:1]}`:''}">${ic(iconFor(d))}</span><span>${esc(d.name)}<small>${nn(d.count)}${sub.length?` · ${sub.length} subfolder${sub.length>1?'s':''}`:''}</small></span><button class="ib2 sp2" onclick="event.stopPropagation();fMenu(${i})" aria-label="Folder options">${ic('dots')}</button><span class=gh>${ic('grip')}</span></div>${sub.length&&open?`<div class=fc>${orgTree(d.uri)}</div>`:''}</div>`}).join('')}
 function renderOrg(){$('#seg').dataset.v=org;{const so=$('#osys');so.innerHTML=org=='f'?orgTree(root,1):'';so.style.display=so.innerHTML?'':'none'}const tc={};all.notes.forEach(n=>{if(!n.arch)n.tags.forEach(t=>tc[t]=(tc[t]||0)+1)});const nn=c=>c+(c==1?' note':' notes');
  $('#olist').innerHTML=org=='f'?orgTree(root)||'<div class=empty>No folders yet. Tap the folder button to add one.</div>'
@@ -618,8 +607,9 @@ function applyAccent(){const v=accVars(accName(),isLight()),st=document.document
 const iconKey=()=>accName()+'_'+(isLight()?'light':'dark');
 function syncIcon(){const n=iconKey(),P=Capacitor.Plugins.Icons;if(!P||LS.icn===n)return;P.setIcon({name:n}).then(()=>{LS.icn=n}).catch(()=>{})}
 function renderMore(){const nb=tbConf().filter(x=>x[1]).length,
- S=[['Note-taking',[['template','Default template',pickDef,LS.def?(LS.defn||'Selected'):'None'],['sliders','Editor toolbar',tbSheet,nb+' shown'],['swR','Swipe note right',()=>swSheet('sr','Swipe a note right'),SWL[swA('sr')]],['swL','Swipe note left',()=>swSheet('sl','Swipe a note left'),SWL[swA('sl')]],['check','Move ticked items to the bottom',()=>{LS.cksort=LS.cksort=='0'?'1':'0';if(note)renderAll(readLines());renderMore()},LS.cksort=='0'?'Off':'On'],['notes','Home page',homeSheet,homeAll()?'All notes':'Inbox'],['trash','Recently deleted',openBin,(()=>{const c=all.notes.filter(n=>n.inBin).length;return c?c+(c==1?' note':' notes'):'Empty'})()],['folder','Notes folder',choose,'']]],
+ S=[['Note-taking',[['template','Default template',pickDef,LS.def?(LS.defn||'Selected'):'None'],['sliders','Editor toolbar',tbSheet,nb+' shown'],['swR','Swipe note right',()=>swSheet('sr','Swipe a note right'),SWL[swA('sr')]],['swL','Swipe note left',()=>swSheet('sl','Swipe a note left'),SWL[swA('sl')]],['check','Move ticked items to the bottom',()=>{LS.cksort=LS.cksort=='0'?'1':'0';if(note)renderAll(readLines());renderMore()},LS.cksort=='0'?'Off':'On'],['notes','Home page',homeSheet,homeAll()?'All notes':'Inbox'],['folder','Notes folder',choose,'']]],
  ['Appearance',[['half','Theme',themeSheet,THN[themeMode()]],['palette','App colour',colourSheet,ACCS.find(x=>x[0]==accName())[1]],['layout','Search bar position',barSheet,sbBot()?'Bottom':'Top']]],
+ ['Backup',[['cloud','Back up now',backupNow,bkAgo()],['undo','Restore from backup',restoreBackup,''],['clock','Backup reminder',bkRemSheet,BKR[LS.bkRem||'monthly']]]],
  ['About',[['book','About Slip',openAbout,''],['info',"What's new",()=>showWn(0),'']]]],fn=[];
  $('#mlist').innerHTML=S.map(([t,l],si)=>`<div class="ss${si?' dv':''}">${t}</div>`+l.map(([i,n,f,v])=>{fn.push(f);return`<button class=row data-k=${fn.length-1}>${ic(i)}<span>${n}</span>${v?`<em>${esc(v)}</em>`:''}</button>`}).join('')).join('');
  $('#mlist').onclick=e=>{const b=e.target.closest('button');if(b)fn[b.dataset.k]()}}
@@ -651,7 +641,7 @@ function pickDef(){withTpl(async u=>{const t=await tpls(u);sheet('Default templa
 function folderSheet(){const inbox=all.notes.filter(n=>n.dirUri==root).length;
  sheet('Folders',[['notes','All notes',()=>{allMode=true;tagF=null;$('#grid').dataset.nav='f';ani=1;render()},'',{sel:allMode&&!tagF,end:all.notes.filter(n=>!n.arch).length}],['folder','Inbox',()=>{stack=[{uri:root,name:'Inbox'}];allMode=false;tagF=null;$('#grid').dataset.nav='b';ani=1;render()},'',{sel:!allMode&&!tagF&&stack.length==1,end:inbox}],
  ...dfs().map(({d,depth})=>[iconFor(d),esc(d.name),()=>goDir(all.dirs.indexOf(d)),'',{sel:!allMode&&!tagF&&cur().uri==d.uri,ind:depth,end:d.count}]),['folderplus','New folder',newFolder]],()=>tab('org'))}
-function fMenu(i){const d=all.dirs[i],ks=kids(d.parent),ix=ks.indexOf(d),isA=d.parent==root&&(d.name=='Archive'||d.name=='Templates'||d.name==BIN);
+function fMenu(i){const d=all.dirs[i],ks=kids(d.parent),ix=ks.indexOf(d),isA=d.parent==root&&(d.name=='Archive'||d.name=='Templates');
  sheet(esc(d.name),[['edit','Rename',()=>renameFolder(d)],['palette','Colour',()=>folderColor(d)],['shapes','Icon',()=>folderIcon(d)],['folderplus','Add subfolder',()=>newFolder(d.uri)],['move','Move to…',()=>moveFolderSheet(d)],...(ix>0?[['up','Move up',()=>shiftFolder(d,-1)]]:[]),...(ix<ks.length-1?[['dn','Move down',()=>shiftFolder(d,1)]]:[]),...(isA?[]:d.inArc?[['undo','Restore folder',()=>moveFolder(d,root),'Back to the top level'],['trash','Delete folder…',()=>deleteFolder(d)]]:d.arch?[]:[['archive','Archive folder',async()=>{const a=await archiveDir();if(a)moveFolder(d,a.uri)},'Delete it later from Archive']])])}
 async function renameFolder(d){const v=await dialog({title:'Rename folder',input:d.name,ph:'Folder name',ok:'Rename'}),n=(v||'').replace(/[\\/:*?"<>|]/g,'-');if(n&&n!=d.name){try{await Saf.rename({uri:d.uri,name:n});rekey(d.ps,(parentPs(d)?parentPs(d)+'/':'')+n);toast('Folder renamed')}catch(e){toast('Could not rename')}stack=[{uri:root,name:'Inbox'}];allMode=false;refresh()}}
 function shiftFolder(d,k){const names=kids(d.parent).map(x=>x.name),i=names.indexOf(d.name),j=i+k;if(j<0||j>=names.length)return;[names[i],names[j]]=[names[j],names[i]];const f=FMt();f.o=f.o||{};f.o[parentPs(d)]=names;FMs(f);render()}
@@ -685,17 +675,17 @@ function trayOpen(t,h0){t.style.height='auto';const h=Math.min(t.scrollHeight,in
 function trayClose(){const t=$('#tray');if(!t.classList.contains('pk'))return;t.classList.remove('on');setTimeout(()=>{if(!t.classList.contains('on')){t.classList.remove('pk');t.style.height='';t.style.maxHeight=''}},440)}
 /* hold menu, multi-select */
 const selNotes=()=>all.notes.filter(n=>sel.has(n.uri));
-function selUI(){const ns0=selNotes(),ra=selMode&&ns0.length>0&&ns0.every(n=>n.inArc);$('#sba').innerHTML=ic(ra?'undo':'archive');$('#sba').setAttribute('aria-label',ra?(ns0.every(n=>n.inBin)?'Restore':'Restore to Inbox'):'Archive');$('#selbar').classList.toggle('on',selMode);$('#selc').textContent=sel.size+' selected';document.querySelectorAll('.cw').forEach(cw=>{const n=all.notes[+cw.dataset.i];cw.classList.toggle('sel',selMode&&!!n&&sel.has(n.uri))});updateFab()}
+function selUI(){const ns0=selNotes(),ra=selMode&&ns0.length>0&&ns0.every(n=>n.inArc);$('#sba').innerHTML=ic(ra?'undo':'archive');$('#sba').setAttribute('aria-label',ra?'Restore to Inbox':'Archive');$('#selbar').classList.toggle('on',selMode);$('#selc').textContent=sel.size+' selected';document.querySelectorAll('.cw').forEach(cw=>{const n=all.notes[+cw.dataset.i];cw.classList.toggle('sel',selMode&&!!n&&sel.has(n.uri))});updateFab()}
 function selStart(n){selMode=true;sel=new Set([n.uri]);selUI()}
 function selEnd(){selMode=false;sel.clear();selUI()}
 function toggleSel(n){if(sel.has(n.uri))sel.delete(n.uri);else sel.add(n.uri);if(!sel.size)selEnd();else selUI()}
 function noteColors(ns){const c=ns.length==1?ns[0].color:null;$('#sh').innerHTML=`<div class=hd></div><div class=sti>Note colour</div>`+swGrid(c);$('#sh').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;closeAll();if(ns.length==1&&b.dataset.c==ns[0].color)return;metaMany(ns,'color',b.dataset.c)};sheetOpen()}
 async function dupFile(n){if(n.bad)return toast('Could not read this note');try{const nm=uniq(n.title+' copy',await ls(n.dirUri)),fm=[...n.fm],now=fmt(new Date(),'YYYY-MM-DDTHH:mm');fset(fm,'created',now);fset(fm,'edited',now);fset(fm,'date','');fset(fm,'pinned','');const r=await Saf.create({parent:n.dirUri,name:nm+'.md'});await Saf.write({uri:r.uri,text:joinFM(fm,n.body)});toast('Note duplicated')}catch(e){toast('Could not duplicate')}refresh()}
 function noteMenu(n){const L=[['pin',n.pin?'Unpin':'Pin',()=>setMeta(n,'pinned',n.pin?'':'true')],['move','Move to folder…',()=>movePicker([n])],['palette','Colour',()=>noteColors([n])],['copy','Duplicate',()=>dupFile(n)],['clip','Copy text',()=>copyText(n.body)],['chk','Select multiple',()=>selStart(n)]];
- if(n.inArc)L.unshift(['undo',n.inBin?'Restore':'Restore to Inbox',()=>restoreNotes([n])]),L.push(['trash',n.inBin?'Delete permanently':'Delete',()=>deleteNotes([n])]);else if(!n.arch)L.push(['archive','Archive',()=>archiveNotes([n])]);sheet(esc(n.title),L)}
+ if(n.inArc)L.unshift(['undo','Restore to Inbox',()=>restoreNotes([n])]),L.push(['trash','Delete permanently',()=>deleteNotes([n])]);else if(!n.arch)L.push(['archive','Archive',()=>archiveNotes([n])]);sheet(esc(n.title),L)}
 function selAct(a){const ns=selNotes();if(!ns.length)return;
  if(a=='pin')metaMany(ns,'pinned',ns.every(n=>n.pin)?'':'true');else if(a=='color')noteColors(ns);else if(a=='move')movePicker(ns);else if(a=='arch')ns.every(n=>n.inArc)?restoreNotes(ns):archiveNotes(ns);
- else pop([...(ns.every(n=>n.inArc)?[['trash',ns.every(n=>n.inBin)?'Delete permanently':'Delete',()=>deleteNotes(ns)]]:[]),['chk','Select all',()=>{document.querySelectorAll('.tab.on .cw').forEach(cw=>{const n=all.notes[+cw.dataset.i];if(n)sel.add(n.uri)});selUI()}],['copy','Duplicate',()=>{const l=selNotes();selEnd();(async()=>{for(const n of l)await dupFile(n)})()}]],'tp')}
+ else pop([...(ns.every(n=>n.inArc)?[['trash','Delete permanently',()=>deleteNotes(ns)]]:[]),['chk','Select all',()=>{document.querySelectorAll('.tab.on .cw').forEach(cw=>{const n=all.notes[+cw.dataset.i];if(n)sel.add(n.uri)});selUI()}],['copy','Duplicate',()=>{const l=selNotes();selEnd();(async()=>{for(const n of l)await dupFile(n)})()}]],'tp')}
 function titleKey(e){if(e.key!='Enter'&&e.keyCode!=13)return;e.preventDefault();if(prev)setMode(false);const b=$('#bd');b.focus();const p=b.value.length;b.setSelectionRange(p,p)}
 /* editor */
 const dayOf=()=>{const d=fget(note.fm,'date')||fget(note.fm,'created').slice(0,10);return/^\d{4}-\d\d-\d\d$/.test(d)?d:fmt(new Date(note.mtime0||Date.now()),'YYYY-MM-DD')};
@@ -717,7 +707,16 @@ function togglePrev(){const r=!prev;if(r)$('#pv').innerHTML=md($('#bd').value);s
 function put(t,s,e){const b=$('#bd');if(prev)setMode(false);b.focus();hpush(true);b.setRangeText(t,s,e==null?s:e,'end');hpush(true);sched();keepSoon()}
 function ins(t){const b=$('#bd');put(t,b.selectionStart,b.selectionEnd)}
 function lineStart(){const b=$('#bd');return lstart(b.value,b.selectionStart)}
-function pre(p){const v=$('#bd').value,s=lineStart(),ne=v.indexOf('\n',s),lt=v.slice(s,ne<0?v.length:ne),m=lt.match(/^(\s*)([-*+]\s\[.\]\s|[-*+]\s)/),isC=m&&/\[.\]/.test(m[2]);
+/* several lines selected: turn all of them into a list (or back to plain text if they already are one) */
+function preMulti(p){const v=$('#bd').value,s0=BD.selectionStart,e0=BD.selectionEnd;if(e0<=s0)return false;
+ let e=e0;if(v[e-1]=='\n')e--;const ls=lstart(v,s0),ne=v.indexOf('\n',e),le=ne<0?v.length:ne,old=v.slice(ls,le),lines=old.split('\n');if(lines.length<2)return false;
+ const nb=lines.filter(l=>l.trim()),CK=/^(\s*)[-*+]\s\[.\]\s/,BU=/^(\s*)[-*+]\s(?!\[.\]\s)/,NU=/^(\s*)\d+[.)]\s/;let out;
+ if(!nb.length)return false;
+ if(p=='- [ ] '){const all=nb.every(l=>CK.test(l));out=lines.map(l=>!l.trim()?l:all?l.replace(CK,'$1'):CK.test(l)?l:BU.test(l)?l.replace(BU,'$1- [ ] '):NU.test(l)?l.replace(NU,'$1- [ ] '):l.replace(/^(\s*)/,'$1- [ ] '))}
+ else if(p=='- '){const all=nb.every(l=>BU.test(l));out=lines.map(l=>!l.trim()?l:all?l.replace(BU,'$1'):BU.test(l)?l:CK.test(l)?l.replace(CK,'$1- '):NU.test(l)?l.replace(NU,'$1- '):l.replace(/^(\s*)/,'$1- '))}
+ else{const all=nb.every(l=>l.startsWith(p));out=lines.map(l=>!l.trim()?l:all?l.slice(p.length):l.startsWith(p)?l:p+l)}
+ const nt=out.join('\n');if(nt==old)return true;put(nt,ls,le);setSel(ls,ls+nt.length);return true}
+function pre(p){if(preMulti(p))return;const v=$('#bd').value,s=lineStart(),ne=v.indexOf('\n',s),lt=v.slice(s,ne<0?v.length:ne),m=lt.match(/^(\s*)([-*+]\s\[.\]\s|[-*+]\s)/),isC=m&&/\[.\]/.test(m[2]);
  if(p=='- [ ] '){if(isC)return put('',s+m[1].length,s+m[0].length);if(m)return put(m[1]+'- [ ] ',s,s+m[0].length);return put(p,s,s)}
  if(p=='- '&&isC)return put(m[1]+'- ',s,s+m[0].length);
  if(v.startsWith(p,s))put('',s,s+p.length);else put(p,s,s)}
@@ -751,7 +750,7 @@ const edMenu=()=>pop([['pin',fget(note.fm,'pinned')=='true'?'Unpin':'Pin',()=>se
  ['move','Move to folder',async()=>{await run();if(!note.uri)return toast('Type something first');const n={uri:note.uri,title:note.name,dirUri:note.dir};await closeEd();moveSheet(n)}],['copy','Duplicate note',dupNote],['notes','Copy text',()=>navigator.clipboard.writeText($('#bd').value).then(()=>toast('Copied'),()=>toast('Could not copy'))],
  ['tag','Tags',()=>propsSheet(1)],['sliders','Properties',()=>propsSheet()],
  ['template','Save as template',()=>withTpl(async u=>{await run();const r=await Saf.create({parent:u,name:uniq(note.name||'Template',await ls(u))+'.md'});await Saf.write({uri:r.uri,text:joinFM(note.fm.filter(l=>!/^(created|date|pinned|counter):/.test(l)),$('#bd').value)});toast('Saved as template')})],
- ...(((all.dirs.find(d=>d.uri==note.dir)||{}).inArc)?[['undo',((all.dirs.find(d=>d.uri==note.dir)||{}).inBin?'Restore':'Restore to Inbox'),async()=>{await run();if(!note.uri)return closeEd();const n={uri:note.uri,title:note.name,dirUri:note.dir};await closeEd();restoreNotes([n])}],['trash',((all.dirs.find(d=>d.uri==note.dir)||{}).inBin?'Delete permanently':'Delete'),async()=>{await run();if(!note.uri)return closeEd();const n={uri:note.uri,title:note.name,dirUri:note.dir};await closeEd();deleteNotes([n])}]]:[['archive','Archive note',async()=>{await run();if(!note.uri){closeEd();return}const n={uri:note.uri,title:note.name,dirUri:note.dir};await closeEd();archiveNote(n)}]])],'tp');
+ ...(((all.dirs.find(d=>d.uri==note.dir)||{}).inArc)?[['undo','Restore to Inbox',async()=>{await run();if(!note.uri)return closeEd();const n={uri:note.uri,title:note.name,dirUri:note.dir};await closeEd();restoreNotes([n])}],['trash','Delete permanently',async()=>{await run();if(!note.uri)return closeEd();const n={uri:note.uri,title:note.name,dirUri:note.dir};await closeEd();deleteNotes([n])}]]:[['archive','Archive note',async()=>{await run();if(!note.uri){closeEd();return}const n={uri:note.uri,title:note.name,dirUri:note.dir};await closeEd();archiveNote(n)}]])],'tp');
 /* keep the line you are typing clear of the toolbar/keyboard, and tuck the title away while reading down a long note */
 const CLEAR=64;
 function keepCaret(){const b=$('#bd');if(prev||!note||document.activeElement!=b)return;const sl=getSelection();if(!sl.rangeCount||!b.contains(sl.focusNode))return;const r=sl.getRangeAt(0).cloneRange();r.collapse(false);let rc=r.getClientRects()[0];if(!rc||!rc.height){const el=lineOf(sl.focusNode);if(el&&el.getBoundingClientRect)rc=el.getBoundingClientRect()}if(!rc)return;const over=rc.bottom+CLEAR-b.getBoundingClientRect().bottom;if(over>1)b.scrollTop+=over}
@@ -979,9 +978,9 @@ const IL={
  md:()=>`<div class=il>${MD('# A heading','<b class=hd2>A heading</b>')}${MD('**bold** and *italic*','<b>bold</b> and <i>italic</i>')}${MD('&gt; a quote','<span class=bq>a quote</span>')}${MD('&gt; [!tip] A callout','<span class=co2>A callout</span>')}</div>`,
  lists:()=>`<div class=il>${MD('- a bullet','• a bullet')}${MD('1. a number','1. a number')}${MD('- [ ] a task','<span class=ck2></span>a task')}</div>`,
  date:()=>`<div class=il><div class=wk>${[['M',0],['T',1],['W',0],['T',1],['F',0],['S',0],['S',0]].map(([l,d],i)=>`<span class="${i==3?'t':''}">${l}<i class="${d?'d':''}"></i></span>`).join('')}</div><div class=cap>Tap a day to see what you wrote.</div></div>`,
+ bk:()=>`<div class=il>${mrow('cloud','Back up now','Today')}${mrow('undo','Restore from backup','')}<div class=cap>One zip with your notes, folders and settings.</div></div>`,
  qs:()=>`<div class=il><div class=mp>${ic('search')}<span>#work in:Ideas budget</span></div><div class=cap>Tags, folders and words can be mixed.</div></div>`,
- bin:()=>`<div class=il>${mrow('trash','Recently deleted','3 notes')}<div class=cap>Swipe a note to restore it, or delete it for good.</div></div>`,
- share:()=>`<div class=il><div class=mn><b>Great article</b><small><span class=tg3>https://example.com</span> · Shared from your browser</small></div><div class=cap>Share, then Slip: saved as a note in your Inbox.</div></div>`,
+  share:()=>`<div class=il><div class=mn><b>Great article</b><small><span class=tg3>https://example.com</span> · Shared from your browser</small></div><div class=cap>Share, then Slip: saved as a note in your Inbox.</div></div>`,
  arch:()=>`<div class=il><div class=swm><span class=swa>${ic('archive')}Archive</span><div class=mn><b>Old shopping list</b></div></div></div>`
 };
 const TOURS={
@@ -997,19 +996,19 @@ const TOURS={
   {i:'layout',h:'Search where you like',d:'Keep the search bar at the bottom, within easy reach of your thumb, or move it to the top.',w:'Settings › Appearance › Search bar position',il:'bar'},
   {i:'half',h:'A theme to suit you',d:'Dark, light, or follow your phone. Pick one of nine colours too. It tints the + button and highlights, and the app icon changes to match, light or dark to suit your theme.',w:'Settings › Appearance › Theme, App colour',il:'theme'},
   {i:'head',h:'A little Markdown',d:'Slip uses Markdown-style formatting and draws it as you type: headings, bold, italics, quotes and callouts. It covers the everyday formatting rather than all of Markdown. Your notes stay plain text files, so other apps can read them.',il:'md'},
-  {i:'check',h:'Lists made easy',d:'Start a line with - for bullets, 1. for numbers or - [ ] for a checklist. Press Enter to carry the list on, and tap a tick box to complete it. Ticked items drop to the bottom, which you can turn off in Settings.',w:'Settings › Note-taking › Move ticked items to the bottom',il:'lists'},
+  {i:'check',h:'Lists made easy',d:'Start a line with - for bullets, 1. for numbers or - [ ] for a checklist. Press Enter to carry the list on, and tap a tick box to complete it. Select several lines and tap the checklist button to turn them all into a checklist; tap again to turn them back. Ticked items drop to the bottom, which you can turn off in Settings.',w:'Settings › Note-taking › Move ticked items to the bottom',il:'lists'},
   {i:'cal',h:'Your notes, by date',d:'Open the Calendar to see which days have notes and tap a day to read them. Tap the handle under the calendar to switch between month and week. Change a note’s own date from the date button at the top of the note.',il:'date'},
-  {i:'archive',h:'Out of sight, not gone',d:'Archiving moves a note into the Archive folder instead of deleting it. Find it again with the archive button beside the folder chips, or at the bottom of Organise. From there you can restore a note to the Inbox, or delete it. Deleted notes wait in Recently deleted for 30 days.',il:'arch'},
+  {i:'archive',h:'Out of sight, not gone',d:'Archiving moves a note into the Archive folder instead of deleting it. Find it again with the archive button beside the folder chips, or at the bottom of Organise. From there you can restore a note to the Inbox, or delete it for good once you confirm.',il:'arch'},
   {i:'search',h:'Search smarter',d:'Type #work to find notes with a tag, or in:Ideas for a folder, and mix them with words. Suggestions appear as you type.',il:'qs'},
-  {i:'trash',h:'Deleted, but not gone yet',d:'Deleting a note from the Archive moves it to Recently deleted for 30 days. Open it from Organise or Settings, then swipe a note to restore it or delete it for good.',w:'Organise › Recently deleted',il:'bin'},
-  {i:'plus',h:'Share into Slip',d:'In any app, tap Share and choose Slip. Text and links are saved as a new note in your Inbox.',il:'share'}]}
+  {i:'plus',h:'Share into Slip',d:'In any app, tap Share and choose Slip. Text and links are saved as a new note in your Inbox.',il:'share'},
+  {i:'cloud',h:'Back up your notes',d:'Settings › Backup › Back up now saves a zip of every note, folder and your Slip settings wherever you choose, like Drive or Downloads. Restore from backup puts everything into a new folder, so nothing gets overwritten.',w:'Settings › Backup',il:'bk'}]}
 };
 function renderAbout(){const ico=accName()+'-'+(isLight()?'light':'dark');$('#abb').innerHTML=`<div class=abh><img class=ablg src="ic-${ico}.png" alt=""><h1>Slip</h1><p class=tg2>A little space for whatever comes to mind.</p></div>
 <p class=abp>Thoughts don’t always arrive neatly organised. Slip gives them somewhere to land, whether they’re passing ideas, little reminders or something worth coming back to.</p>
 <p class="abp sub">A few simple tools help you sort, revisit and build on them, without getting in the way.</p>
 <button class="nvb d" data-t=d><span class=nvi>${ic('book')}</span><span class=nvt><b>Discover Slip</b><small>A short wander through the ideas behind Slip.</small></span>${ic('right')}</button>
 <button class="nvb t" data-t=t><span class=nvi>${ic('flameO')}</span><span class=nvt><b>Little Slip Tips</b><small>Small tricks worth knowing, tucked up Slip’s sleeve.</small></span>${ic('right')}</button>
-<div class=abs><h3>Your notes and backups</h3><p>Your notes are stored on this device, as plain Markdown files in the folder you chose. Slip has no account and doesn’t sync or back anything up for you. Keep your own backup, because notes that aren’t backed up can be lost if your device is lost or damaged. Notes are only ever deleted from the Archive, and they wait in Recently deleted for 30 days first.</p><p style="margin-top:8px">Settings such as folder colours and order are kept in the app on this device, not in your notes folder.</p></div>
+<div class=abs><h3>Your notes and backups</h3><p>Your notes are stored on this device, as plain Markdown files in the folder you chose. Slip has no account and doesn’t sync or back up on its own. Settings › Backup saves a zip of all your notes wherever you choose. Keep a recent one somewhere safe, because notes that aren’t backed up can be lost if your device is lost or damaged. Slip only deletes a note when you delete it from the Archive.</p><p style="margin-top:8px">Settings such as folder colours and order are kept in the app on this device, not in your notes folder.</p></div>
 <div class=abf><button class=row data-t=w>${ic('info')}<span>What’s new</span></button><div class=abv>Version ${VER}</div></div>`;holdVer($('#abb .abv'))}
 function showWn(all){$('#wn').classList.toggle('latest',!all);$('#wnt').textContent=all?'Changelog':'What’s new';$('#wnb').scrollTop=0;$('#wn').classList.add('on')}
 function holdVer(el){let t;el.ontouchstart=()=>{t=setTimeout(()=>showWn(1),600)};el.ontouchend=el.ontouchmove=()=>clearTimeout(t);el.oncontextmenu=e=>{e.preventDefault();showWn(1)}}
@@ -1049,6 +1048,73 @@ async function shareNote(d){const sub=(d.subject||'').trim(),tx=(d.text||'').tri
  if(tx&&sub){title=sub.replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,' ').slice(0,80);if(url)body='['+sub+']('+tx+')'}
  newNote(body);$('#ti').value=title;dirty=true;sched();toast('Saved to Inbox')}
 function initShare(){const P=Capacitor.Plugins.ShareIn;if(!P)return;try{P.addListener('shared',shareNote);P.ready().then(r=>{if(r&&(r.text||r.subject))shareNote(r)}).catch(()=>{})}catch(e){}}
+/* ---------- backup and restore ---------- */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=-1;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0};
+const streamU8=async s=>new Uint8Array(await new Response(s).arrayBuffer());
+async function deflateRaw(u){try{return await streamU8(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw')))}catch(e){return null}}
+const inflateRaw=u=>streamU8(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')));
+async function zipMake(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0,csz=0;
+ for(const f of files){const nm=enc.encode(f.path),d=f.data||new Uint8Array(0),crc=f.data?crc32(d):0;let body=d,meth=0;
+  if(f.data&&d.length>80){const z=await deflateRaw(d);if(z&&z.length<d.length){body=z;meth=8}}
+  const dt=new Date(f.mtime||Date.now()),yr=Math.max(1980,dt.getFullYear()),tm=((dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1))&65535,dd=(((yr-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate())&65535;
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,meth,true);lh.setUint16(10,tm,true);lh.setUint16(12,dd,true);lh.setUint32(14,crc,true);lh.setUint32(18,body.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nm.length,true);
+  parts.push(lh.buffer,nm,body);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,meth,true);ch.setUint16(12,tm,true);ch.setUint16(14,dd,true);ch.setUint32(16,crc,true);ch.setUint32(20,body.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(38,f.data?0:0x10,true);ch.setUint32(42,off,true);
+  cen.push(ch.buffer,nm);csz+=46+nm.length;off+=30+nm.length+body.length}
+ const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,csz,true);end.setUint32(16,off,true);
+ return new Blob([...parts,...cen,end.buffer],{type:'application/zip'})}
+function zipRead(u){const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--)if(dv.getUint32(i,true)==0x06054b50){e=i;break}
+ if(e<0)throw new Error('This doesn’t look like a zip file');const n=dv.getUint16(e+10,true),dec=new TextDecoder(),out=[];let p=dv.getUint32(e+16,true);
+ for(let k=0;k<n;k++){if(p+46>u.length||dv.getUint32(p,true)!=0x02014b50)throw new Error('The zip file looks damaged');
+  const nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),nm=dec.decode(u.subarray(p+46,p+46+nl)).replace(/\\/g,'/');
+  out.push({path:nm,dir:nm.endsWith('/'),meth:dv.getUint16(p+10,true),cs:dv.getUint32(p+20,true),us:dv.getUint32(p+24,true),lo:dv.getUint32(p+42,true)});p+=46+nl+el+cl}return out}
+async function zipData(u,e){const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);if(e.lo+30>u.length||dv.getUint32(e.lo,true)!=0x04034b50)throw new Error('The zip file looks damaged');
+ const s0=e.lo+30+dv.getUint16(e.lo+26,true)+dv.getUint16(e.lo+28,true),raw=u.subarray(s0,s0+e.cs);if(e.meth==0)return raw;if(e.meth==8)return await inflateRaw(raw);throw new Error('This zip uses a compression Slip can’t read')}
+const blobB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(b)});
+const b64U8=t=>{const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const BK_SKIP=new Set(['root','tpl','def','defn','icn','icon','tbw','bkAt','bkFirst','bkSeen']);
+function settingsExport(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k);if(!BK_SKIP.has(k)&&!/content:\/\//.test(v))o[k]=v}return{app:'Slip',version:VER,exported:new Date().toISOString(),settings:o}}
+function busy(m){$('#bzm').textContent=m;$('#bzp').style.width='0%';$('#bz').classList.add('on')}
+function busyP(f,m){$('#bzp').style.width=Math.round(Math.min(1,f)*100)+'%';if(m)$('#bzm').textContent=m}
+function busyEnd(){$('#bz').classList.remove('on')}
+const bkAgo=()=>{if(!LS.bkAt)return'Never';const d=Math.floor((Date.now()-LS.bkAt)/864e5);return d<1?'Today':d==1?'Yesterday':d+' days ago'};
+async function backupNow(){const B=Capacitor.Plugins.Backup;if(!root)return toast('Choose your notes folder first');if(!B)return toast('Backup isn’t available in this build');
+ busy('Reading your notes…');
+ try{await refresh();const enc=new TextEncoder(),files=[],L=all.notes.filter(n=>!n.bad);let done=0,fail=all.notes.length-L.length;
+  for(const d of all.dirs)files.push({path:d.ps+'/',data:null,mtime:Date.now()});
+  for(let i=0;i<L.length;i+=12)await Promise.all(L.slice(i,i+12).map(async n=>{try{const t=(await Saf.read({uri:n.uri})).text,p=psOf(n.dirUri);files.push({path:(p?p+'/':'')+n.name,data:enc.encode(t),mtime:n.mtime})}catch(e){fail++}done++;busyP(done/Math.max(1,L.length)*.85,'Reading your notes… '+done+' of '+L.length)}));
+  if(L.length&&fail>=L.length)throw new Error('your notes could not be read');
+  files.push({path:'slip-settings.json',data:enc.encode(JSON.stringify(settingsExport(),null,1)),mtime:Date.now()});
+  busyP(.9,'Making the zip…');const b64=await blobB64(await zipMake(files));busyEnd();
+  const r=await B.save({name:'Slip-backup-'+fmt(new Date(),'YYYY-MM-DD-HHmm')+'.zip',data:b64});
+  if(r&&r.saved){LS.bkAt=Date.now();renderMore();toast(fail?'Backup saved. '+fail+(fail==1?' note':' notes')+' could not be read':'Backup saved: '+L.length+(L.length==1?' note':' notes'))}
+ }catch(e){busyEnd();toast('Backup failed: '+((e&&e.message)||'unknown error'))}}
+async function restoreBackup(){const B=Capacitor.Plugins.Backup;if(!root)return toast('Choose your notes folder first');if(!B)return toast('Restore isn’t available in this build');
+ let r;try{r=await B.pick()}catch(e){return toast('Could not open that file')}if(!r||!r.data)return;
+ busy('Reading the backup…');
+ try{const u=b64U8(r.data),ents=zipRead(u).filter(e=>{const p=e.dir?e.path.slice(0,-1):e.path;return p&&!p.startsWith('/')&&!p.split('/').some(x=>x==''||x=='..')});
+  const notes=ents.filter(e=>!e.dir&&/\.md$/i.test(e.path)&&e.us<=2e7),dirs=ents.filter(e=>e.dir),sj=ents.find(e=>e.path=='slip-settings.json');
+  if(!notes.length)throw new Error('no notes were found in this file');if(notes.reduce((a,e)=>a+e.us,0)>3e8)throw new Error('this backup is too large to restore here');
+  const top='Restored backup '+fmt(new Date(),'YYYY-MM-DD HHmm'),bad=/[\\/:*?"<>|]/g,map={'':(await Saf.create({parent:root,name:top,dir:true})).uri},dec=new TextDecoder();
+  const ensure=async p=>{if(map[p]!==undefined)return map[p];const i=p.lastIndexOf('/'),par=await ensure(i<0?'':p.slice(0,i));map[p]=(await Saf.create({parent:par,name:p.slice(i+1).replace(bad,'-'),dir:true})).uri;return map[p]};
+  for(const d of dirs)await ensure(d.path.slice(0,-1));
+  let ok=0,fail=0;
+  for(let i=0;i<notes.length;i++){const e=notes[i];busyP(i/notes.length,'Restoring '+(i+1)+' of '+notes.length+'…');
+   try{const sl=e.path.lastIndexOf('/'),par=await ensure(sl<0?'':e.path.slice(0,sl)),f=await Saf.create({parent:par,name:e.path.slice(sl+1).replace(bad,'-')});await Saf.write({uri:f.uri,text:dec.decode(await zipData(u,e))});ok++}catch(x){fail++}}
+  busyEnd();
+  let st=null;if(sj){try{st=JSON.parse(dec.decode(await zipData(u,sj))).settings}catch(x){}}
+  if(st&&await dialog({title:'Restore settings too?',msg:'This backup includes your Slip settings: folder colours and order, toolbar and swipe choices. Restore them? This replaces your current ones.',ok:'Restore settings'})){
+   for(const k in st){if(BK_SKIP.has(k)||typeof st[k]!='string'||/content:\/\//.test(st[k]))continue;localStorage.setItem(k,st[k])}
+   toast('Restored '+ok+' notes and your settings');setTimeout(()=>location.reload(),1300);return}
+  await refresh();const di=all.dirs.findIndex(d=>d.ps==top);
+  toast(fail?'Restored '+ok+' notes. '+fail+' could not be restored':'Restored '+ok+(ok==1?' note':' notes')+' into “'+top+'”','Open',()=>{if(di>=0)goDir(di)})
+ }catch(e){busyEnd();toast('Restore failed: '+((e&&e.message)||'unknown error'))}}
+const BKR={off:'Off',weekly:'Weekly',monthly:'Monthly'};
+function bkRemSheet(){const c=LS.bkRem||'monthly';sheet('Backup reminder',Object.entries(BKR).map(([k,n])=>['clock',n,()=>{LS.bkRem=k;renderMore()},k=='off'?'Never remind me':'A gentle reminder if you haven’t backed up for a '+(k=='weekly'?'week':'month'),{sel:k==c}]))}
+function bkCheck(){const rem=LS.bkRem||'monthly';if(rem=='off'||!root)return;if(!LS.bkFirst){LS.bkFirst=Date.now();return}
+ const last=+(LS.bkAt||LS.bkFirst),days=rem=='weekly'?7:30,today=new Date().toDateString();if(Date.now()-last<days*864e5||LS.bkSeen==today)return;LS.bkSeen=today;
+ setTimeout(()=>toast('It’s been a while since your last backup','Back up',backupNow),2500)}
 /* checklist ordering: ticking moves an item to the bottom of its list (so the ticked ones sit together in the order you ticked them); unticking puts it back after the last open item */
 const ckRe=/^\s*[-*+]\s\[(.)\]/,ckInd=l=>l.replace(/\t/g,'    ').match(/^ */)[0].length,ckIs=l=>ckRe.test(l),ckDone=l=>{const m=l.match(ckRe);return !!m&&(m[1]=='x'||m[1]=='X')},kid=l=>ckIs(l)||/^\s*[-*+]\s/.test(l);
 function ckToggle(lines,i){const m=lines[i].match(/^(\s*[-*+]\s\[)(.)(\])/);if(!m)return null;const c=m[2],nc=c==' '?'x':(c=='x'||c=='X')?' ':'x',L=lines.slice();L[i]=m[1]+nc+m[3]+lines[i].slice(m[0].length);
@@ -1115,6 +1181,7 @@ document.addEventListener('touchcancel',()=>{if(!G)return;clearTimeout(G.t);cons
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,#pv,#bd'))e.preventDefault()});
 /* back gesture / button: go back one page, never straight out of the app */
 function goBack(){
+ if($('#bz').classList.contains('on'))return;
  if($('#dpk').classList.contains('on'))return $('#ppc').click();
  if($('#dlg').classList.contains('on'))return $('#dx').click();
  if($('#wn').classList.contains('on'))return $('#wn').classList.remove('on');
@@ -1140,5 +1207,5 @@ try{Capacitor.Plugins.Icons.getIcon().then(r=>{if(r&&r.name)LS.icn=r.name}).catc
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncIcon()});addEventListener('pagehide',syncIcon);try{AppP.addListener('appStateChange',st=>{if(!st.isActive)syncIcon()})}catch(e){}
 applyLayout();loadDef();applyBar();renderTb();updateFab();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&root&&!$('#ed').classList.contains('on'))refresh()});
-if(root){stack=[{uri:root,name:'Inbox'}];(async()=>{if(!LS.tpl){try{const t=(await ls(root)).find(f=>f.dir&&f.name=='Templates');if(t)LS.tpl=t.uri}catch(e){}}await refresh();initShare();purgeBin()})()}else{$('#setup').style.display='flex';render()}
+if(root){stack=[{uri:root,name:'Inbox'}];(async()=>{if(!LS.tpl){try{const t=(await ls(root)).find(f=>f.dir&&f.name=='Templates');if(t)LS.tpl=t.uri}catch(e){}}await refresh();initShare();bkCheck()})()}else{$('#setup').style.display='flex';render()}
 </script></body></html>

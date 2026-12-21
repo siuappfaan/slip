@@ -105,13 +105,101 @@ public class ShareInPlugin extends Plugin {
 }
 J
 sed -i "s/__APPID__/$APPID/g" $P/ShareInPlugin.java
+cat > $P/BackupPlugin.java <<'J'
+package __APPID__;
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.util.Base64;
+import androidx.activity.result.ActivityResult;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+@CapacitorPlugin(name = "Backup")
+public class BackupPlugin extends Plugin {
+  @PluginMethod
+  public void save(PluginCall call) {
+    if (call.getString("data") == null) { call.reject("No data"); return; }
+    Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+    i.addCategory(Intent.CATEGORY_OPENABLE);
+    i.setType("application/zip");
+    i.putExtra(Intent.EXTRA_TITLE, call.getString("name", "Slip-backup.zip"));
+    startActivityForResult(call, i, "saveDone");
+  }
+  @ActivityCallback
+  private void saveDone(PluginCall call, ActivityResult result) {
+    if (call == null) return;
+    JSObject r = new JSObject();
+    if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null || result.getData().getData() == null) {
+      r.put("saved", false);
+      call.resolve(r);
+      return;
+    }
+    Uri u = result.getData().getData();
+    try {
+      byte[] b = Base64.decode(call.getString("data"), Base64.DEFAULT);
+      OutputStream os = getContext().getContentResolver().openOutputStream(u);
+      if (os == null) { call.reject("Could not open the file"); return; }
+      try { os.write(b); os.flush(); } finally { os.close(); }
+      r.put("saved", true);
+      call.resolve(r);
+    } catch (Exception e) {
+      call.reject("Could not save the backup: " + e.getMessage());
+    }
+  }
+  @PluginMethod
+  public void pick(PluginCall call) {
+    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+    i.addCategory(Intent.CATEGORY_OPENABLE);
+    i.setType("*/*");
+    i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"});
+    startActivityForResult(call, i, "pickDone");
+  }
+  @ActivityCallback
+  private void pickDone(PluginCall call, ActivityResult result) {
+    if (call == null) return;
+    JSObject r = new JSObject();
+    if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null || result.getData().getData() == null) {
+      call.resolve(r);
+      return;
+    }
+    Uri u = result.getData().getData();
+    try {
+      InputStream in = getContext().getContentResolver().openInputStream(u);
+      if (in == null) { call.reject("Could not open the file"); return; }
+      ByteArrayOutputStream out = new ByteArrayOutputStream();
+      byte[] buf = new byte[65536];
+      int n;
+      long total = 0;
+      try {
+        while ((n = in.read(buf)) > 0) {
+          total += n;
+          if (total > 150L * 1024L * 1024L) { call.reject("That file is too large"); return; }
+          out.write(buf, 0, n);
+        }
+      } finally { in.close(); }
+      r.put("data", Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP));
+      call.resolve(r);
+    } catch (Exception e) {
+      call.reject("Could not read the file: " + e.getMessage());
+    }
+  }
+}
+J
+sed -i "s/__APPID__/$APPID/g" $P/BackupPlugin.java
 cat > $P/AppActivity.java <<J
 package $APPID;
 import android.content.Intent;
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
 public class AppActivity extends BridgeActivity {
-  @Override public void onCreate(Bundle b) { registerPlugin(SafPlugin.class); registerPlugin(IconPlugin.class); registerPlugin(ShareInPlugin.class); super.onCreate(b); ShareInPlugin.deliver(getIntent()); }
+  @Override public void onCreate(Bundle b) { registerPlugin(SafPlugin.class); registerPlugin(IconPlugin.class); registerPlugin(ShareInPlugin.class); registerPlugin(BackupPlugin.class); super.onCreate(b); ShareInPlugin.deliver(getIntent()); }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); ShareInPlugin.deliver(i); }
 }
 J
