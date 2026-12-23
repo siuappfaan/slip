@@ -1,1 +1,1 @@
-{"name":"slip","version":"1.20.0","private":true,"dependencies":{"@capacitor/android":"^6.1.2","@capacitor/app":"^6.0.0","@capacitor/cli":"^6.1.2","@capacitor/core":"^6.1.2"}}
+{"name":"slip","version":"1.20.1","private":true,"dependencies":{"@capacitor/android":"^6.1.2","@capacitor/app":"^6.0.0","@capacitor/cli":"^6.1.2","@capacitor/core":"^6.1.2"}}
