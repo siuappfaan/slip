@@ -46,7 +46,7 @@ public class IconPlugin extends Plugin {
   @PluginMethod
   public void getIcon(PluginCall call) {
     PackageManager pm = getContext().getPackageManager();
-    String found = "blue_dark";
+    String found = "blue_light";
     for (String c : COLORS) {
       for (String m : MODES) {
         if (pm.getComponentEnabledSetting(cn(c, m)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) { found = c + "_" + m; }
@@ -228,7 +228,7 @@ if 'android:name=".IconBlueDark"' not in s:
             </intent-filter>
         </activity>''',1)
     s=s.replace(a,a2);al=''
-    for n,r,on in [('Icon'+c.capitalize()+m.capitalize(),'ic_launcher_%s_%s'%(c,m),'true' if (c,m)==('blue','dark') else 'false') for c in 'yellow orange red purple green teal blue grey pink'.split() for m in ('light','dark')]:
+    for n,r,on in [('Icon'+c.capitalize()+m.capitalize(),'ic_launcher_%s_%s'%(c,m),'true' if (c,m)==('blue','light') else 'false') for c in 'yellow orange red purple green teal blue grey pink'.split() for m in ('light','dark')]:
         al+='\n        <activity-alias android:name=".%s" android:targetActivity=".MainActivity" android:enabled="%s" android:exported="true" android:icon="@mipmap/%s" android:roundIcon="@mipmap/%s_round" android:label="@string/app_name">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n                <category android:name="android.intent.category.LAUNCHER" />\n            </intent-filter>\n        </activity-alias>\n'%(n,on,r,r)
     i=s.rindex('</application>');s=s[:i]+al+'    '+s[i:]
     open(p,'w',encoding='utf-8').write(s)
@@ -246,3 +246,12 @@ for C in yellow orange red purple green teal blue grey pink; do
   done
 done
 for F in ic_launcher ic_launcher_round ic_launcher_foreground ic_launcher_mono; do [ -f android/app/src/main/res/mipmap-xxhdpi/$F.png ] || { echo "::error::Icon artwork $F missing (replace the whole icons folder with the one from the zip)"; exit 1; }; done
+
+# default app icon: light blue
+for D in android/app/src/main/res/mipmap-*; do
+  for S in "" _round _foreground; do
+    for E in png xml; do
+      if [ -f "$D/ic_launcher_blue_light$S.$E" ]; then cp "$D/ic_launcher_blue_light$S.$E" "$D/ic_launcher$S.$E"; fi
+    done
+  done
+done
