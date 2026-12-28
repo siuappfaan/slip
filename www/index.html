@@ -228,6 +228,23 @@ kbd{font:500 11px Roboto,system-ui;border:1px solid var(--line);border-radius:6p
 .cmp .fb>.row{padding-top:2px;padding-bottom:2px}.cmp .fb .ib{width:32px;height:32px;border-radius:9px}.cmp .fb .ib svg{width:19px;height:19px}.cmp .fb .row small{display:inline;margin-left:8px}.cmp .fb .ib2{height:36px}
 #wnp{position:absolute;bottom:calc(var(--fb,90px) + var(--bot));height:42px}#wnp button{padding:0 14px;height:100%}#app:has(#fab.ext) #wnp,#app:has(#fab.hide) #wnp{display:none}
 .cm .age{flex:none;font-weight:600}.tsw{margin-left:auto;width:26px;height:26px;border-radius:13px;border:1.5px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center}
+
+#lab{z-index:16}#tri{z-index:17}body.tri #ed{z-index:18}
+.trs{position:relative;flex:1;min-height:0;margin:6px 22px 14px}
+.tc{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 20px 14px;box-shadow:0 14px 28px -20px #000;touch-action:none;transform-origin:50% 100%;transition:transform .34s var(--e),opacity .28s,background .2s}
+.tc[data-p="1"]{transform:translateY(12px) scale(.955);z-index:2;opacity:.85}.tc[data-p="2"]{transform:translateY(23px) scale(.91);z-index:1;opacity:.55}.tc[data-p="0"]{z-index:3}
+.tc.dg{transition:none}.tc.out{z-index:4;opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.4,0,.7,1),opacity .3s ease-in}
+.tc h2{margin:0 0 10px;font:500 21px/1.3 Roboto,system-ui;word-break:break-word;flex:none}
+.tcb{flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.tcb.pv div{white-space:normal;word-break:break-word;min-height:1.45em;font-size:15.5px;line-height:1.55}
+.tcm{flex:none;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--mut);padding-top:10px;overflow:hidden;white-space:nowrap}.tcm .i{width:15px;height:15px}.tcm span:last-child{margin-left:auto}
+.tst{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:20px;background:var(--pill);color:var(--tx);font-weight:500;opacity:0;pointer-events:none;box-shadow:0 6px 16px -8px #000}.tst .i{width:19px;height:19px}
+.tst.l{right:16px;top:16px}.tst.r{left:16px;top:16px}.tst.u{left:50%;bottom:22px;transform:translateX(-50%)}.tst.d{left:50%;top:22px;transform:translateX(-50%)}
+.tra{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 16px 0}.tra button{display:grid;justify-items:center;gap:5px;font-size:12px;color:var(--mut)}.tra i{width:52px;height:52px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--tx)}
+.trf{display:flex;justify-content:space-between;padding:8px 22px calc(14px + var(--bot))}.trf button{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;padding:8px 4px}.trf .i{width:18px;height:18px}.trf button:disabled{opacity:.3}
+.tre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;color:var(--mut);animation:fade .3s}.tre b{font:500 20px Roboto,system-ui;color:var(--tx)}
+.bls{display:grid;gap:8px;padding:2px 6px 8px;animation:up .26s var(--e)}.bls button{text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.bls small{display:block;color:var(--mut);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.tc,.tc.out{transition:none}}
 </style></head><body>
 <div id=app>
 <section class="tab on" id=t-notes>
@@ -271,6 +288,16 @@ kbd{font:500 11px Roboto,system-ui;border:1px solid var(--line);border-radius:6p
  <div class=eb><button class=ib2 onclick=goBack() aria-label="Back"><i data-ic=back></i></button><b class=tti>About Slip</b></div>
  <div class=abb id=abb></div>
 </div>
+<div id=lab class=ovl>
+ <div class=eb><button class=ib2 onclick=goBack() aria-label="Back"><i data-ic=back></i></button><b class=tti>Experimental features</b></div>
+ <div class=abb><p class="abp sub">Early ideas to try out. They may change or be removed.</p><button class="nvb d" onclick=triOpen()><span class=nvi><i data-ic=flask></i></span><span class=nvt><b>Triage mode</b><small id=trn></small></span></button></div>
+</div>
+<div id=tri class=ovl>
+ <div class=eb><button class=ib2 onclick=goBack() aria-label="Back"><i data-ic=back></i></button><b class=tti>Triage</b><span class=sp></span><span class=tcn id=trc></span></div>
+ <div class=trs id=trs></div>
+ <div class=tra id=tra></div>
+ <div class=trf><button id=tru onclick=triUndo()><i data-ic=undo></i>Undo</button><button id=trk onclick=triSkip()>Skip<i data-ic=right></i></button></div>
+</div>
 <div id=tour class=ovl>
  <div class=eb><button class=ib2 onclick=goBack() aria-label="Back to About Slip"><i data-ic=back></i></button><b class=tti id=tti></b><span class=sp></span><span class=tcn id=tcn></span><button id=tsk onclick=closeTour()>Skip</button></div>
  <div class=stk id=stk></div>
@@ -279,7 +306,7 @@ kbd{font:500 11px Roboto,system-ui;border:1px solid var(--line);border-radius:6p
 <div id=bz><div class=bzc><div id=bzm class=bzm></div><div class=bzb><i id=bzp></i></div></div></div>
 <div id=wn>
  <div class=ch style="padding-left:0"><h1 id=wnt>What's new</h1><span class=sp></span></div>
- <div class=wnb id=wnb><div class=wcur><h3>__VER__</h3><ul><li>Give tags a colour in Organise › Tags; notes without their own colour take it on</li><li>Archived notes show how long they’ve been archived</li><li>The update notice is now centred above the search bar, level with the + button</li></ul></div><div class=wold><h3>1.19.0</h3><ul><li>Dragging a note now shows a small title chip</li><li>Shorter calendar that only shows the weeks it needs</li><li>Reorder checklist items while editing</li><li>Compact view for Organise</li><li>More folder icons</li><li>No more pop-up when swiping to change colour</li></ul><h3>1.18.0</h3><ul><li>Checklist previews show only unfinished items (change in Settings › Checklists)</li><li>Settings reorganised with a new Interface section and more compact rows</li><li>Home page and Notes button are now one setting</li><li>What’s new is a small pop-up, with an update notice and dot</li><li>Short tour on first launch</li><li>Light blue is the default app icon</li><li>Fixed the clipped circle on today’s date</li></ul><h3>1.17.0</h3><ul><li>Untitled notes take their first line as the title</li><li>Cards vary in height, show checklists and have a note type icon</li><li>Tap Notes again to switch between All notes and Inbox (set it in Settings)</li><li>Church, cross and log stump folder icons</li><li>Light app icons now have a white background</li><li>Fixed the new note layout, the properties button position and an error when dragging notes</li></ul><h3>1.16.0</h3><ul><li>Choose a light or dark app icon separately from the app theme (Settings › Appearance › App icon style), or keep it matching the theme</li></ul><h3>1.15.0</h3><ul><li>Select several lines and tap the checklist, bullet or quote button to turn them all into a list; tap again to turn them back into plain lines</li><li>Search by tag or folder: type #work or in:Ideas (mix with words), with suggestions as you type</li><li>Backup: Settings › Backup saves a zip of all your notes and settings wherever you choose, can restore one into a new folder, and can remind you now and then</li><li>Share into Slip: share text or a link from any app to save it as a note in your Inbox</li></ul><h3>1.13.0</h3><ul><li>Links now work: [name](address) and plain web addresses are tappable in the editor and the read view, and the Link button puts the cursor where the address goes</li><li>Select text and paste a web address to turn it into a link</li><li>The read view now shows everything the editor does: bold and italic with underscores, strikethrough, highlight, nested bullets, numbered lists and code blocks</li><li>Headings in the read view now match the editor (the biggest heading was thin and tightly spaced)</li><li>Renaming a note to a name that already exists no longer clashes; files with a hidden byte-order mark open normally</li></ul><h3>1.12.0</h3><ul><li>Checklists: the cursor now sits where your text will start, and the tick circles match the text size and line up with it</li><li>Fixed checklists in the read view being centred and indented differently</li><li>Fixed the date picker and folder tray looking off after an earlier update</li><li>The app icon now changes when you leave the app, so changing the app colour no longer interrupts you</li><li>Removed the pop-up when changing the app colour</li></ul><h3>1.11.0</h3><ul><li>The sticky note is now Slip’s icon, in nine colours that match your note colours</li><li>Settings › Appearance › App colour sets the + button and highlight colours, and the app icon follows it</li><li>The app icon switches between light and dark with your theme</li><li>The older icon designs are gone</li></ul><h3>1.10.0</h3><ul><li>Two new app icon choices: a light and a dark sticky note</li></ul><h3>1.9.1</h3><ul><li>The tours finish when you swipe past the last card, and each card has its own colour</li><li>What’s new now shows only the latest version. Hold the version number in Settings to see the full changelog</li></ul><h3>1.9.0</h3><ul><li>About Slip: a new page in Settings with Discover Slip and Little Slip Tips, two short card tours (swipe or use the buttons)</li><li>Choose whether your home page is All notes or the Inbox (Settings › Interface › Home page)</li><li>The folder shows on a note card only on All notes, and never for notes in the Inbox</li></ul>
+ <div class=wnb id=wnb><div class=wcur><h3>__VER__</h3><ul><li>Hold the Slip icon for New note or New checklist</li><li>New Quick Settings tile: add it, then tap to start typing</li><li>See a note’s backlinks from Properties</li><li>Try Triage mode under Settings › Experimental features</li></ul></div><div class=wold><h3>1.20.0</h3><ul><li>Give tags a colour in Organise › Tags; notes without their own colour take it on</li><li>Archived notes show how long they’ve been archived</li><li>The update notice is now centred above the search bar, level with the + button</li></ul><h3>1.19.0</h3><ul><li>Dragging a note now shows a small title chip</li><li>Shorter calendar that only shows the weeks it needs</li><li>Reorder checklist items while editing</li><li>Compact view for Organise</li><li>More folder icons</li><li>No more pop-up when swiping to change colour</li></ul><h3>1.18.0</h3><ul><li>Checklist previews show only unfinished items (change in Settings › Checklists)</li><li>Settings reorganised with a new Interface section and more compact rows</li><li>Home page and Notes button are now one setting</li><li>What’s new is a small pop-up, with an update notice and dot</li><li>Short tour on first launch</li><li>Light blue is the default app icon</li><li>Fixed the clipped circle on today’s date</li></ul><h3>1.17.0</h3><ul><li>Untitled notes take their first line as the title</li><li>Cards vary in height, show checklists and have a note type icon</li><li>Tap Notes again to switch between All notes and Inbox (set it in Settings)</li><li>Church, cross and log stump folder icons</li><li>Light app icons now have a white background</li><li>Fixed the new note layout, the properties button position and an error when dragging notes</li></ul><h3>1.16.0</h3><ul><li>Choose a light or dark app icon separately from the app theme (Settings › Appearance › App icon style), or keep it matching the theme</li></ul><h3>1.15.0</h3><ul><li>Select several lines and tap the checklist, bullet or quote button to turn them all into a list; tap again to turn them back into plain lines</li><li>Search by tag or folder: type #work or in:Ideas (mix with words), with suggestions as you type</li><li>Backup: Settings › Backup saves a zip of all your notes and settings wherever you choose, can restore one into a new folder, and can remind you now and then</li><li>Share into Slip: share text or a link from any app to save it as a note in your Inbox</li></ul><h3>1.13.0</h3><ul><li>Links now work: [name](address) and plain web addresses are tappable in the editor and the read view, and the Link button puts the cursor where the address goes</li><li>Select text and paste a web address to turn it into a link</li><li>The read view now shows everything the editor does: bold and italic with underscores, strikethrough, highlight, nested bullets, numbered lists and code blocks</li><li>Headings in the read view now match the editor (the biggest heading was thin and tightly spaced)</li><li>Renaming a note to a name that already exists no longer clashes; files with a hidden byte-order mark open normally</li></ul><h3>1.12.0</h3><ul><li>Checklists: the cursor now sits where your text will start, and the tick circles match the text size and line up with it</li><li>Fixed checklists in the read view being centred and indented differently</li><li>Fixed the date picker and folder tray looking off after an earlier update</li><li>The app icon now changes when you leave the app, so changing the app colour no longer interrupts you</li><li>Removed the pop-up when changing the app colour</li></ul><h3>1.11.0</h3><ul><li>The sticky note is now Slip’s icon, in nine colours that match your note colours</li><li>Settings › Appearance › App colour sets the + button and highlight colours, and the app icon follows it</li><li>The app icon switches between light and dark with your theme</li><li>The older icon designs are gone</li></ul><h3>1.10.0</h3><ul><li>Two new app icon choices: a light and a dark sticky note</li></ul><h3>1.9.1</h3><ul><li>The tours finish when you swipe past the last card, and each card has its own colour</li><li>What’s new now shows only the latest version. Hold the version number in Settings to see the full changelog</li></ul><h3>1.9.0</h3><ul><li>About Slip: a new page in Settings with Discover Slip and Little Slip Tips, two short card tours (swipe or use the buttons)</li><li>Choose whether your home page is All notes or the Inbox (Settings › Interface › Home page)</li><li>The folder shows on a note card only on All notes, and never for notes in the Inbox</li></ul>
  <h3>1.8.0</h3><ul><li>Fixed tags in front matter showing up as a single letter (the stray #o)</li><li>Properties button is now just an icon; the panel shows Tags, Date and Colour first, and you can add your own properties (text, list, checkbox, number, date)</li><li>Properties saved in a template carry into new notes made from it</li><li>New optional toolbar button: copy selected text</li><li>Note cards show tags and time along the bottom, and are tighter</li><li>Organise: Templates and Archive are pinned at the bottom of the Folders list</li></ul>
  <h3>1.7.0</h3><ul><li>Note links work: tap a [[link]] to open that note, type [[ to pick a note, back returns to where you were, missing notes can be created</li><li>Properties: front matter is tucked into a Properties chip under the title, in the same format Obsidian uses</li><li>Tags can be assigned to a note and are saved in its front matter (typed #tags still count)</li><li>Selected text can be copied (long-press menu fixed)</li><li>Swiping note cards is quicker and more reliable</li></ul>
  <h3>1.6.1</h3><ul><li>Build fix, no changes to the app itself</li></ul>
@@ -648,7 +675,7 @@ function renderMore(){const V=$('#ver'),nb=tbConf().filter(x=>x[1]).length,
  ['Interface',[[{all:'notes',inbox:'folder',both:'updown'}[hmKey()],'Home page',homeSheet,HM[hmKey()]],['swR','Swipe note right',()=>swSheet('sr','Swipe a note right'),SWL[swA('sr')]],['swL','Swipe note left',()=>swSheet('sl','Swipe a note left'),SWL[swA('sl')]],['menu','Organise view',orgSheet,LS.orgc=='1'?'Compact':'Comfortable'],['layout','Search bar position',barSheet,sbBot()?'Bottom':'Top']]],
  ['Appearance',[['half','Theme',themeSheet,THN[themeMode()]],['palette','App colour',colourSheet,ACCS.find(x=>x[0]==accName())[1]],['shapes','App icon style',iconStyleSheet,ICM[LS.icm]||ICM.auto]]],
  ['Backup',[['cloud','Back up now',backupNow,bkAgo()],['undo','Restore from backup',restoreBackup,''],['clock','Backup reminder',bkRemSheet,BKR[LS.bkRem||'monthly']]]],
- ['About',[['book','About Slip',openAbout,''],['info',"What's new",()=>showWn(0),'']]]],fn=[];
+ ['About',[['book','About Slip',openAbout,''],['info',"What's new",()=>showWn(0),''],['flask','Experimental features',openLab,'']]]],fn=[];
  $('#mlist').innerHTML=S.map(([t,l],si)=>`<div class="ss${si?' dv':''}">${t}</div>`+l.map(([i,n,f,v])=>{fn.push(f);return`<button class=row data-k=${fn.length-1}>${ic(i)}<span>${n}</span>${v?`<em>${esc(v)}</em>`:''}${n=="What's new"&&LS.wnNew?'<i class=wdot style="margin-left:auto"></i>':''}</button>`}).join('')).join('');$('#mlist').append(V);
  $('#mlist').onclick=e=>{const b=e.target.closest('button');if(b)fn[b.dataset.k]()}}
 function applyBar(){const b=sbBot();$('#t-notes').classList.toggle('bot',b);$('#app').style.setProperty('--fb',b?'154px':'90px')}
@@ -737,7 +764,7 @@ const dayOf=()=>{const d=fget(note.fm,'date')||fget(note.fm,'created').slice(0,1
 function cnt(){if(!note)return;const on=fget(note.fm,'counter')=='true',v=$('#bd').value.trim();$('#wc').style.display=on?'block':'none';if(on)$('#wc').textContent=(v?v.split(/\s+/).length:0)+' words · '+$('#bd').value.length+' characters'}
 function applyNote(){$('#ed').style.setProperty('--edbg',colorOf(edCol())||'');$('#dtx').textContent=fmt(new Date(dayOf()+'T00:00'),'ddd, D MMM');$('#etx').textContent=note.ed?'Edited '+when(note.ed):'New note';cnt();propBadge()}
 function setMode(read){prev=read;$('#ed').classList.remove('cp');$('#bd').scrollTop=0;$('#pv').scrollTop=0;$('#tb').style.display=read?'none':'flex';$('#pv').style.display=read?'block':'none';$('#bd').style.display=read?'none':'block';$('#pvb').innerHTML=ic(read?'edit':'book')}
-function edit(n,raw){const sp=splitFM(raw);note=n;note.fm=sp.fm;$('#ti').value=n.name;$('#bd').value=sp.body;hreset();setMode(false);$('#st').textContent='Saved';applyNote();$('#ed').classList.add('on');dirty=false;if(!n.uri){const b=$('#bd');b.focus();b.setSelectionRange(b.value.length,b.value.length);setTimeout(()=>{if(note&&!prev&&document.activeElement!=b)b.focus()},330)}}
+function edit(n,raw){blOn=false;const sp=splitFM(raw);note=n;note.fm=sp.fm;$('#ti').value=n.name;$('#bd').value=sp.body;hreset();setMode(false);$('#st').textContent='Saved';applyNote();$('#ed').classList.add('on');dirty=false;if(!n.uri){const b=$('#bd');b.focus();b.setSelectionRange(b.value.length,b.value.length);setTimeout(()=>{if(note&&!prev&&document.activeElement!=b)b.focus()},330)}}
 const op=i=>{if(Date.now()<nc)return;const n=all.notes[i];if(selMode)return toggleSel(n);if(n.bad)return toast('Could not read this note');edit({uri:n.uri,name:n.title,dir:n.dirUri,mtime:n.mtime,mtime0:n.mtime,ed:n.ed},n.raw=joinFM(n.fm,n.body))};
 function newNote(b,day,dir){edit({uri:null,name:'',dir:dir||cur().uri},tpl(b||''));if(day){fset(note.fm,'date',day);applyNote()}}
 async function save(){if(!note||!dirty)return;dirty=false;let t=$('#ti').value.trim().replace(/[\\/:*?"<>|]/g,'-');let b=$('#bd').value;if(!note.uri&&!t&&!b.trim())return;
@@ -747,7 +774,7 @@ async function save(){if(!note||!dirty)return;dirty=false;let t=$('#ti').value.t
  if(!fget(note.fm,'created'))fset(note.fm,'created',fmt(new Date(note.mtime0||Date.now()),'YYYY-MM-DDTHH:mm'));fset(note.fm,'edited',fmt(new Date(),'YYYY-MM-DDTHH:mm'));await Saf.write({uri:note.uri,text:joinFM(note.fm,b)});note.mtime=note.ed=Date.now();$('#st').textContent='Saved';$('#etx').textContent='Edited '+when(note.ed)}
 const run=()=>q=q.then(save).catch(e=>{dirty=true;$('#st').textContent='Save failed'});
 function sched(){dirty=true;$('#st').textContent='Saving…';cnt();clearTimeout(tm);tm=setTimeout(run,600)}
-async function closeEd(){clearTimeout(tm);if(note&&note.auto){note.fin=1;dirty=true}await run();linkNav.length=0;$('#ed').classList.remove('on');$('#ed').style.removeProperty('--edbg');note=null;refresh()}
+async function closeEd(){clearTimeout(tm);if(note&&note.auto){note.fin=1;dirty=true}await run();linkNav.length=0;$('#ed').classList.remove('on');$('#ed').style.removeProperty('--edbg');const tu=document.body.classList.contains('tri')?note&&note.uri:null;note=null;if(document.body.classList.contains('tri'))triEdited(tu);else refresh()}
 function togglePrev(){const r=!prev;if(r)$('#pv').innerHTML=md($('#bd').value);setMode(r);if(!r){$('#bd').focus()}}
 
 function put(t,s,e){const b=$('#bd');if(prev)setMode(false);b.focus();hpush(true);b.setRangeText(t,s,e==null?s:e,'end');hpush(true);sched();keepSoon()}
@@ -955,6 +982,93 @@ WLS.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  if(a=='ln'){const m=LNK.exec(v.slice(lstart(v,s0),s0));if(!m)return;const a0=s0-m[1].length,t=b.dataset.t,cl=v.slice(s0,s0+2)==']]';rep(t+(cl?'':']]'),a0,s0);if(cl)setSel(a0+t.length+2)}});
 BD.addEventListener('input',wlSuggest);document.addEventListener('selectionchange',wlSuggest);
 BD.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==BD)wlsShow('')},120));
+/* ---------- backlinks ---------- */
+let blOn=false;
+function backlinks(){if(!note||!note.uri)return[];const me=wBase(note.name),my=psOf(note.dir).toLowerCase(),out=[];
+ for(const n of all.notes){if(n.arch||n.bad||n.uri==note.uri)continue;const txt=n.fm.join('\n')+'\n'+n.body;
+  for(const m of txt.matchAll(/\[\[([^\[\]\n]+?)\]\]/g)){const t=wikiTarget(m[1]).replace(/\.md$/i,'').toLowerCase(),path=t.includes('/')?t.slice(0,t.lastIndexOf('/')):'';
+   if(wBase(t)!=me||(path&&!my.endsWith(path)))continue;
+   const line=txt.slice(txt.lastIndexOf('\n',m.index)+1).split('\n')[0].replace(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g,'$1').replace(/^\s*(#+|>|[-*+]( \[.\])?|\d+\.)\s+/,'');
+   out.push({n,line});break}}
+ return out}
+function blHTML(){const L=backlinks(),c=L.length;
+ return`<div class=pr><span class=ppk>${ic('link')}<b>Backlinks</b></span><div class=pvl>${c?`<button class=pdb data-a=bl aria-expanded=${blOn}>${blOn?'Hide':'Show '+c}</button>`:'<span class=hint>None yet</span>'}</div></div>`+(c&&blOn?`<div class=bls>${L.map(x=>`<button data-a=blgo data-k="${esc(x.n.uri)}">${esc(x.n.title)}<small>${esc(x.line)}</small></button>`).join('')}</div>`:'')}
+async function openBack(u){clearTimeout(tm);await run();const n=all.notes.find(x=>x.uri==u);if(!n)return;const d=navDesc(),was=prev;
+ if(await openDesc({uri:n.uri,name:n.title,dir:n.dirUri,m0:n.mtime})){if(d)linkNav.push(d);if(was)togglePrev()}}
+/* ---------- quick capture: launcher shortcuts and Quick Settings tile ---------- */
+async function quick(a){if(!root)return toast('Choose your notes folder first');if($('#bz').classList.contains('on'))return;
+ if($('#dpk').classList.contains('on'))$('#ppc').click();if($('#dlg').classList.contains('on'))$('#dx').click();
+ try{if($('#ed').classList.contains('on'))await closeEd()}catch(e){}
+ closeAll();['#wn','#tri','#lab','#tour','#ab'].forEach(x=>$(x).classList.remove('on'));document.body.classList.remove('tri');if(selMode)selEnd();
+ if(T!='notes')tab('notes');topLevel();await loadDef();
+ newNote(a=='check'?'- [ ] ':defBody,null,root);
+ const K=Capacitor.Plugins.Quick;[380,800].forEach(t=>setTimeout(()=>{if(note&&!prev){BD.focus();K.keyboard().catch(()=>{})}},t))}
+function initQuick(){const P=Capacitor.Plugins.Quick;if(!P)return;try{P.addListener('quick',d=>quick(d.action));P.ready().then(r=>{if(r&&r.action)quick(r.action)}).catch(()=>{})}catch(e){}}
+/* ---------- experimental: triage ---------- */
+let TQ=[],TI=0,TH=[],trBusy=false;
+P.flask="<path d='M9 3h6M10 3v6l-5.2 9a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3M7.5 15h9'/>";
+const TA={l:['archive','Archive'],u:['pin','Pin'],d:['tag','Tag'],r:['move','File']};
+const inboxNotes=()=>all.notes.filter(n=>n.dirUri==root&&!n.arch&&!n.bad).sort(sortFn);
+const triCur=()=>all.notes.find(n=>n.uri==TQ[TI]);
+function openLab(){const c=inboxNotes().length;$('#trn').textContent='Sort your Inbox one card at a time. '+(c==1?'1 note':c+' notes')+' waiting.';$('#lab').classList.add('on')}
+async function triOpen(){await refresh();TQ=inboxNotes().map(n=>n.uri);TI=0;TH=[];trBusy=false;$('#trs').innerHTML='';
+ $('#tra').innerHTML=['l','u','d','r'].map(k=>`<button onclick="triDo('${k}')"><i>${ic(TA[k][0])}</i>${TA[k][1]}</button>`).join('');
+ document.body.classList.add('tri');$('#tri').classList.add('on');triDraw()}
+function triClose(){$('#tri').classList.remove('on');document.body.classList.remove('tri');openLab();refresh()}
+function triLines(n){const L=n.body.split('\n').filter(x=>x.trim()).slice(0,24);return L.map(l=>{const m=l.match(/^\s*[-*+]\s\[(.)\]\s?(.*)$/),t=x=>esc(x.replace(/!?\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*\*|__|~~|==|`/g,'').replace(/^\s*(#+|>)\s*/,'').replace(/^\s*[-*+]\s+/,'• '));
+ return m?`<div class="k${m[1]==' '?'':' d'}">${t(m[2])}</div>`:`<div>${t(l)}</div>`}).join('')||'<div>Empty note</div>'}
+function triFill(el,n){const c=colorOf(n.color);el.style.background=c||'';
+ el.innerHTML=`<h2>${esc(n.title)}</h2><div class="tcb pv">${triLines(n)}</div><div class=tcm>${n.pin?ic('pin'):''}<span>${n.tags.map(t=>'#'+esc(t)).join(' ')}</span><span>${when(n.ed)}</span></div>`+Object.entries(TA).map(([k,[i,l]])=>`<span class="tst ${k}">${ic(i)}${k=='u'&&n.pin?'Unpin':l}</span>`).join('')}
+function triDraw(from){const box=$('#trs'),show=TQ.slice(TI,TI+3);
+ box.querySelectorAll('.tre').forEach(e=>e.remove());
+ box.querySelectorAll('.tc:not(.out)').forEach(e=>{if(!show.includes(e.dataset.u))e.remove()});
+ show.forEach((u,i)=>{const n=all.notes.find(x=>x.uri==u);if(!n)return;let el=[...box.querySelectorAll('.tc:not(.out)')].find(e=>e.dataset.u==u);
+  if(!el){el=document.createElement('div');el.className='tc';el.dataset.u=u;el.dataset.p=i;box.append(el);triDrag(el);
+   if(from&&i==0){el.classList.add('dg');el.style.transform=triAway(from);el.style.opacity=0;el.offsetWidth;el.classList.remove('dg');el.style.transform=el.style.opacity=''}else el.style.animation='fade .25s'}
+  el.dataset.p=i;triFill(el,n)});
+ if(!show.length)box.insertAdjacentHTML('beforeend',`<div class=tre><b>${TH.length?'All sorted':'Inbox is clear'}</b><span>${TH.length?'You’ve been through every card.':'New Inbox notes will show up here.'}</span></div>`);
+ $('#trc').textContent=show.length?(TI+1)+' of '+TQ.length:'';$('#tru').disabled=!TH.length;$('#trk').disabled=!show.length;
+ $('#tra').style.opacity=show.length?1:.3}
+const triAway=d=>d=='l'?'translate(-125%,30px) rotate(-14deg)':d=='r'?'translate(125%,30px) rotate(14deg)':d=='u'?'translateY(-115%) scale(.92)':'translateY(115%) scale(.92)';
+const triTop=()=>[...$('#trs').querySelectorAll('.tc:not(.out)')].find(e=>e.dataset.u==TQ[TI]);
+function triReset(el){if(!el)return;el.classList.remove('dg');el.style.transform='';el.querySelectorAll('.tst').forEach(s=>s.style.opacity=0)}
+function triFly(d,u){const el=triTop();if(el){el.classList.remove('dg');el.classList.add('out');el.dataset.u=u||el.dataset.u;const s=d&&el.querySelector('.tst.'+d);if(s)s.style.opacity=1;el.style.transform=d?triAway(d):'translate(-40%,0) scale(.85) rotate(-6deg)';setTimeout(()=>el.remove(),340)}TI++;triDraw()}
+function triDrag(el){let S=null;
+ el.onpointerdown=e=>{if(trBusy||el.dataset.p!='0')return;S={x:e.clientX,y:e.clientY,t:performance.now(),dx:0,dy:0};el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{if(!S)return;S.dx=e.clientX-S.x;S.dy=e.clientY-S.y;if(!S.m&&Math.hypot(S.dx,S.dy)<8)return;S.m=1;el.classList.add('dg');
+  const h=Math.abs(S.dx)>Math.abs(S.dy),d=h?(S.dx<0?'l':'r'):(S.dy<0?'u':'d'),v=Math.abs(h?S.dx:S.dy);
+  el.style.transform=`translate3d(${S.dx}px,${S.dy}px,0) rotate(${S.dx/28}deg)`;el.querySelectorAll('.tst').forEach(s=>s.style.opacity=s.classList.contains(d)?Math.min(1,v/90):0)};
+ const end=cancel=>{if(!S)return;const g=S;S=null;const h=Math.abs(g.dx)>Math.abs(g.dy),v=Math.abs(h?g.dx:g.dy),fast=v>50&&v/(performance.now()-g.t)>.55;
+  if(!g.m){triReset(el);if(!cancel)triEdit();return}
+  if(!cancel&&(v>95||fast))triDo(h?(g.dx<0?'l':'r'):(g.dy<0?'u':'d'));else triReset(el)};
+ el.onpointerup=()=>end(false);el.onpointercancel=()=>end(true)}
+function triEdit(){const n=triCur();if(!n)return;edit({uri:n.uri,name:n.title,dir:n.dirUri,mtime:n.mtime,mtime0:n.mtime,ed:n.ed},joinFM(n.fm,n.body))}
+async function triEdited(u){if(u&&u!=TQ[TI])TQ[TI]=u;await refresh();if(!triCur()||triCur().dirUri!=root)TQ.splice(TI,1);$('#trs').innerHTML='';triDraw()}
+async function triWrite(n,change){const fm=[...n.fm];change(fm);fset(fm,'edited',fmt(new Date(),'YYYY-MM-DDTHH:mm'));await Saf.write({uri:n.uri,text:joinFM(fm,n.body)});n.fm=fm;n.pin=fget(fm,'pinned')=='true';n.tags=[...new Set([...tagsOf(fm),...n.tags])];n.ed=Date.now();paintTags(all.notes)}
+async function triDo(d){const n=triCur();if(trBusy||!n)return;
+ if(d=='r'){triReset(triTop());return triFile(n)}if(d=='d'){triReset(triTop());return triTags(n)}
+ trBusy=true;try{
+  if(d=='u'){const h={k:'meta',u:n.uri,raw:joinFM(n.fm,n.body),d};await triWrite(n,fm=>fset(fm,'pinned',n.pin?'':'true'));ordDel(psOf(n.dirUri),n.title);TH.push(h);triFly(d)}
+  else{const a=await archiveDir();if(!a)triReset(triTop());else await triMove(n,a.uri,d)}
+ }catch(e){triReset(triTop());toast('Could not update note')}trBusy=false}
+async function triMove(n,dest,d){const h={k:'move',from:n.dirUri,to:dest,title:n.title,d},el=triTop();n.uri=await mv(n,dest);n.dirUri=dest;h.u=n.uri;TQ[TI]=n.uri;if(el)el.dataset.u=n.uri;TH.push(h);triFly(d,n.uri)}
+function triFile(n){const L=dfs().filter(x=>!x.d.arch),go=async(u)=>{if(trBusy||triCur()!==n)return;trBusy=true;try{await triMove(n,u,'r')}catch(e){toast('Could not move note')}trBusy=false};
+ sheet('File into',[...L.map(({d,depth})=>[iconFor(d),esc(d.name),()=>{addRecent(d.ps);go(d.uri)},'',{ind:depth-1}]),['folderplus','New folder',async()=>{const v=await dialog({title:'New folder',input:'',ph:'Folder name',ok:'Create and file'}),nm=(v||'').replace(/[\\/:*?"<>|]/g,'-');if(!nm)return;try{const u=(await Saf.create({parent:root,name:nm,dir:true})).uri;await go(u);await refresh();triDraw()}catch(e){toast('Could not create folder')}}]])}
+function triTags(n){const pick=new Set(flist(n.fm,'tags')),known=()=>[...new Set([...pick,...allTagList()])].slice(0,24);
+ const draw=()=>{$('#sh').innerHTML=`<div class=hd></div><div class=sti>Tag note</div><div class=pp><div class=sug>${known().map(t=>`<button class="chp${pick.has(t)?'':' s'}" data-tg="${esc(t)}" aria-pressed=${pick.has(t)}>${pick.has(t)?ic('tick'):''}#${esc(t)}</button>`).join('')}</div><div class=pr><span class=ppk>${ic('tag')}<b>New</b></span><div class=pvl><input class=pi id=trt placeholder="Tag name" enterkeyhint=done autocomplete=off autocapitalize=none></div></div></div><button class=b id=trok style="width:calc(100% - 20px);margin:10px">Done</button>`};
+ const add=()=>{const i=$('#trt'),t=cleanTag(i.value);if(!t)return true;if(!tagOk(t)){toast('A tag needs at least one letter');return false}pick.add(t);return true};
+ draw();const sh=$('#sh');sh.onchange=sh.oninput=null;sh.onkeydown=e=>{if(e.target.id=='trt'&&e.key=='Enter'){e.preventDefault();if(add())draw()}};
+ sh.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tg){const t=b.dataset.tg;pick.has(t)?pick.delete(t):pick.add(t);return draw()}
+  if(b.id!='trok'||!add()||trBusy||triCur()!==n)return;closeAll();const before=flist(n.fm,'tags');
+  if(before.length==pick.size&&before.every(t=>pick.has(t)))return;
+  trBusy=true;try{const h={k:'meta',u:n.uri,raw:joinFM(n.fm,n.body),d:'d'};await triWrite(n,fm=>fsetList(fm,'tags',[...pick]));n.tags=[...new Set([...pick,...[...n.body.matchAll(/(?:^|\s)#([A-Za-z][\w\/-]*)/g)].map(m=>m[1])])];TH.push(h);triFly('d')}catch(x){toast('Could not tag note')}trBusy=false};
+ sheetOpen()}
+function triSkip(){if(trBusy||!triCur())return;TH.push({k:'skip',u:TQ[TI],d:'l'});triFly('')}
+async function triUndo(){if(trBusy||!TH.length)return;trBusy=true;const h=TH.pop();try{const n=all.notes.find(x=>x.uri==h.u);
+  if(h.k=='meta'){await Saf.write({uri:h.u,text:h.raw});if(n){const sp=splitFM(h.raw);n.fm=sp.fm;n.pin=fget(sp.fm,'pinned')=='true';n.tags=[...new Set([...tagsOf(sp.fm),...[...n.body.matchAll(/(?:^|\s)#([A-Za-z][\w\/-]*)/g)].map(m=>m[1])])];paintTags(all.notes)}}
+  if(h.k=='move'){let u=(await Saf.move({uri:h.u,parent:h.to,target:h.from})).uri;if(n.title!=h.title){const nm=uniq(h.title,(await ls(h.from)).filter(f=>f.uri!=u));u=(await Saf.rename({uri:u,name:nm+'.md'})).uri}n.uri=u;n.dirUri=h.from;h.u=u}
+  TI--;TQ[TI]=h.u;triDraw(h.k=='skip'?'l':h.d)}catch(e){TH.push(h);toast('Could not undo')}trBusy=false}
 /* ---------- properties panel ---------- */
 const propBadge=()=>{const n=note?parseProps(note.fm).filter(p=>!p.int).length:0,e=$('#prb');if(e)e.classList.toggle('has',n>0)};
 const allTagList=()=>{const c={};all.notes.forEach(n=>n.tags.forEach(t=>c[t]=(c[t]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
@@ -972,6 +1086,8 @@ async function pClick(e){const b=e.target.closest('button[data-a]');if(!b||!inPP
  else if(a=='date'){closeAll();const p=parseProps(fm).find(x=>x.k==k),v=await datePicker(k,p?p.val:isoToday());if(v){fsetRaw(fm,k,v);propsDone(0)}propsSheet(0,1);return}
  else if(a=='bdate'){closeAll();await pickDate();propsSheet(0,1);return}
  else if(a=='bcol'){colorSheet();return}
+  else if(a=='bl'){blOn=!blOn;propsSheet(0,1);if(blOn)setTimeout(()=>{const e=$('#sh .bls');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})},40);return}
+  else if(a=='blgo'){closeAll();openBack(k);return}
  else if(a=='new'){closeAll();await newProp();return}
  else return;
  propsDone(1,a=='sg'||(a=='rm'&&k=='tags'))}
@@ -999,7 +1115,7 @@ function propsSheet(focusTags,keep,fk){if(!note)return;const fm=note.fm,PL=parse
   if(p.kind=='raw')return'<span class=hint>Complex value, edit it in Obsidian</span>';
   return`<input class=pi data-a=set data-k="${k}" data-kind=${p.kind} value="${esc(p.val)}" placeholder="Empty" autocomplete=off autocapitalize=none${p.kind=='num'?' inputmode=decimal':''}>`};
  const h=`<div class=hd></div><div class=sti>Properties</div><div class=pp><div class=pr><span class=ppk>${ic('tag')}<b>Tags</b></span><div class=pvl>${chips('tags',tg)}<input class=pi id=ptag data-a=add data-k=tags placeholder="${tg.length?'Add':'Add a tag'}" enterkeyhint=done autocomplete=off autocapitalize=none></div></div><div class=sug id=psug>${sugHTML('')}</div>`
-  +row('Date','cal',`<button class=pdb data-a=bdate>${esc(fmt(new Date(dayOf()+'T00:00'),'ddd, D MMM YYYY'))}</button>`)+row('Colour','palette',`<button class=pdb data-a=bcol>${fget(fm,'color')?`<i class=dot style="background:${DOT[fget(fm,'color')]||colorOf(fget(fm,'color'))}"></i>${esc(fget(fm,'color')[0].toUpperCase()+fget(fm,'color').slice(1))}`:'None'}</button>`)+user.map(p=>row(p.k,icn(p),val(p),1)).join('')+`<button class=padd data-a=new>${ic('plus')}Add property</button>`
+  +row('Date','cal',`<button class=pdb data-a=bdate>${esc(fmt(new Date(dayOf()+'T00:00'),'ddd, D MMM YYYY'))}</button>`)+row('Colour','palette',`<button class=pdb data-a=bcol>${fget(fm,'color')?`<i class=dot style="background:${DOT[fget(fm,'color')]||colorOf(fget(fm,'color'))}"></i>${esc(fget(fm,'color')[0].toUpperCase()+fget(fm,'color').slice(1))}`:'None'}</button>`)+user.map(p=>row(p.k,icn(p),val(p),1)).join('')+blHTML()+`<button class=padd data-a=new>${ic('plus')}Add property</button>`
   +(ints.length?`<div class=ppg>Slip</div>`+ints.map(p=>row(p.k,'info',`<span class=hint>${esc(p.val||'')}</span>`,0,' int')).join(''):'')+`</div>`;
  const sh=$('#sh'),st=keep?sh.scrollTop:0;sh.innerHTML=h;sh.scrollTop=st;sh.onclick=pClick;sh.onchange=pChange;sh.oninput=pInput;sh.onkeydown=pKey;sheetOpen();
  if(focusTags)setTimeout(()=>{const i=$('#ptag');if(i)i.focus()},keep?30:330);if(fk&&fk!='tags')setTimeout(()=>{const i=[...sh.querySelectorAll('input[data-k]')].find(x=>x.dataset.k==fk);if(i)i.focus()},keep?60:330)}
@@ -1243,7 +1359,10 @@ function goBack(){
  if($('#dlg').classList.contains('on'))return $('#dx').click();
  if($('#wn').classList.contains('on'))return $('#wn').classList.remove('on');
  if($('#sheet').classList.contains('on')||$('#pop').classList.contains('on')||$('#tray').classList.contains('pk'))return closeAll();
- if($('#tour').classList.contains('on'))return closeTour();
+ if($('#ed').classList.contains('on')&&document.body.classList.contains('tri'))return linkNav.length?backLink():closeEd();
+  if($('#tri').classList.contains('on'))return triClose();
+  if($('#lab').classList.contains('on'))return $('#lab').classList.remove('on');
+  if($('#tour').classList.contains('on'))return closeTour();
  if($('#ab').classList.contains('on'))return closeAbout();
  if(selMode)return selEnd();
  if($('#ed').classList.contains('on'))return linkNav.length?backLink():closeEd();
@@ -1267,5 +1386,5 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&root&&!$(
 if(LS.ver!==VER){if(!LS.ver&&!root)LS.newUser='1';else{LS.wnNew='1';delete LS.icn;syncIcon();
  const d=document.createElement('div');d.id='wnp';d.innerHTML=`<button><i class=wdot></i>What’s new</button><button aria-label=Dismiss>${ic('x')}</button>`;$('#fab').parentElement.append(d);
  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b==d.firstChild)showWn(0);else d.remove()}}LS.ver=VER;renderMore()}
-if(root){stack=[{uri:root,name:'Inbox'}];(async()=>{if(!LS.tpl){try{const t=(await ls(root)).find(f=>f.dir&&f.name=='Templates');if(t)LS.tpl=t.uri}catch(e){}}await refresh();initShare();bkCheck()})()}else{$('#setup').style.display='flex';render()}
+if(root){stack=[{uri:root,name:'Inbox'}];(async()=>{if(!LS.tpl){try{const t=(await ls(root)).find(f=>f.dir&&f.name=='Templates');if(t)LS.tpl=t.uri}catch(e){}}initQuick();await refresh();initShare();bkCheck()})()}else{$('#setup').style.display='flex';render()}
 </script></body></html>

@@ -199,8 +199,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
 public class AppActivity extends BridgeActivity {
-  @Override public void onCreate(Bundle b) { registerPlugin(SafPlugin.class); registerPlugin(IconPlugin.class); registerPlugin(ShareInPlugin.class); registerPlugin(BackupPlugin.class); super.onCreate(b); ShareInPlugin.deliver(getIntent()); }
-  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); ShareInPlugin.deliver(i); }
+  @Override public void onCreate(Bundle b) { registerPlugin(SafPlugin.class); registerPlugin(IconPlugin.class); registerPlugin(ShareInPlugin.class); registerPlugin(BackupPlugin.class); registerPlugin(QuickPlugin.class); super.onCreate(b); ShareInPlugin.deliver(getIntent()); QuickPlugin.deliver(getIntent()); }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); ShareInPlugin.deliver(i); QuickPlugin.deliver(i); }
 }
 J
 cat > $P/MainActivity.java <<J
@@ -235,6 +235,160 @@ if 'android:name=".IconBlueDark"' not in s:
 print('icon aliases added')
 PY
 grep -q 'android.intent.action.SEND' "$MAN" || { echo "::error::Share entry missing from the manifest"; exit 1; }
+# quick capture: launcher shortcuts and Quick Settings tile
+cat > $P/QuickPlugin.java <<'J'
+package __APPID__;
+import android.content.Context;
+import android.content.Intent;
+import android.view.inputmethod.InputMethodManager;
+import android.webkit.WebView;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+@CapacitorPlugin(name = "Quick")
+public class QuickPlugin extends Plugin {
+  private static QuickPlugin inst = null;
+  private static boolean listening = false;
+  private static String pending = null;
+  @Override
+  public void load() { inst = this; listening = false; }
+  static void deliver(Intent i) {
+    if (i == null) return;
+    String a = i.getStringExtra("slip_quick");
+    i.removeExtra("slip_quick");
+    if (a == null || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
+    if (inst != null && listening) {
+      JSObject d = new JSObject();
+      d.put("action", a);
+      inst.notifyListeners("quick", d, true);
+    } else { pending = a; }
+  }
+  @PluginMethod
+  public void ready(PluginCall call) {
+    listening = true;
+    JSObject r = new JSObject();
+    if (pending != null) r.put("action", pending);
+    pending = null;
+    call.resolve(r);
+  }
+  @PluginMethod
+  public void keyboard(PluginCall call) {
+    getActivity().runOnUiThread(() -> {
+      WebView w = getBridge().getWebView();
+      w.requestFocus();
+      InputMethodManager m = (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+      m.showSoftInput(w, InputMethodManager.SHOW_IMPLICIT);
+      call.resolve();
+    });
+  }
+}
+J
+cat > $P/QuickActivity.java <<'J'
+package __APPID__;
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+public class QuickActivity extends Activity {
+  @Override
+  protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    String a = getIntent().getAction();
+    Intent i = new Intent(this, MainActivity.class);
+    i.putExtra("slip_quick", a != null && a.endsWith("NEW_CHECK") ? "check" : "note");
+    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+    startActivity(i);
+    finish();
+  }
+}
+J
+cat > $P/QuickTileService.java <<'J'
+package __APPID__;
+import android.annotation.SuppressLint;
+import android.annotation.TargetApi;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Build;
+import android.service.quicksettings.Tile;
+import android.service.quicksettings.TileService;
+@TargetApi(24)
+public class QuickTileService extends TileService {
+  @Override
+  public void onStartListening() {
+    Tile t = getQsTile();
+    if (t == null) return;
+    t.setState(Tile.STATE_INACTIVE);
+    t.updateTile();
+  }
+  @Override
+  public void onClick() {
+    if (isLocked()) unlockAndRun(this::open); else open();
+  }
+  @SuppressLint("StartActivityAndCollapseDeprecated")
+  @SuppressWarnings("deprecation")
+  private void open() {
+    Intent i = new Intent(this, QuickActivity.class);
+    i.setAction(getPackageName() + ".NEW_NOTE");
+    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+    if (Build.VERSION.SDK_INT >= 34) {
+      startActivityAndCollapse(PendingIntent.getActivity(this, 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+    } else {
+      startActivityAndCollapse(i);
+    }
+  }
+}
+J
+for F in QuickPlugin QuickActivity QuickTileService; do sed -i "s/__APPID__/$APPID/g" $P/$F.java; done
+RES=android/app/src/main/res
+mkdir -p $RES/xml $RES/drawable $RES/values
+cat > $RES/values/quick_strings.xml <<'X'
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="q_note">New note</string>
+  <string name="q_check">New checklist</string>
+</resources>
+X
+vec() { # file, size, extra first path, stroke colour, glyph
+  cat > $RES/drawable/$1.xml <<X
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="${2}dp" android:height="${2}dp" android:viewportWidth="24" android:viewportHeight="24">
+  $3
+  <group android:scaleX="$6" android:scaleY="$6" android:pivotX="12" android:pivotY="12">
+    <path android:pathData="$5" android:strokeColor="$4" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+  </group>
+</vector>
+X
+}
+NOTE="M6,3h8l5,5v13H6z M14,3v5h5 M9,13h6 M9,17h4"
+CHECK="M4,7l2,2l3,-4 M12,7h8 M4,16l2,2l3,-4 M12,16h8"
+BG='<path android:pathData="M12,0a12,12 0,1 1,0 24a12,12 0,1 1,0 -24z" android:fillColor="#FFFFFF" />'
+vec ic_q_note 48 "$BG" "#2F6FE4" "$NOTE" 0.6
+vec ic_q_check 48 "$BG" "#2F6FE4" "$CHECK" 0.6
+vec ic_q_tile 24 "" "#FFFFFF" "$NOTE" 1
+sc() { echo "  <shortcut android:shortcutId=\"$1\" android:icon=\"@drawable/ic_q_$2\" android:shortcutShortLabel=\"@string/q_$2\" android:shortcutLongLabel=\"@string/q_$2\"><intent android:action=\"$APPID.$3\" android:targetPackage=\"$APPID\" android:targetClass=\"$APPID.QuickActivity\" /></shortcut>"; }
+{ echo '<?xml version="1.0" encoding="utf-8"?>'
+  echo '<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">'
+  sc new_note note NEW_NOTE
+  sc new_check check NEW_CHECK
+  echo '</shortcuts>'; } > $RES/xml/shortcuts.xml
+python3 - "$MAN" <<'PY'
+import re,sys
+p=sys.argv[1];s=open(p,encoding='utf-8').read()
+if 'QuickTileService' not in s:
+    s,n=re.subn(r'(\s*</activity-alias>)',r'\n            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />\1',s)
+    if not n: sys.exit('No launcher aliases found')
+    add="""    <activity android:name=".QuickActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@android:style/Theme.NoDisplay" />
+        <service android:name=".QuickTileService" android:exported="true" android:label="@string/q_note" android:icon="@drawable/ic_q_tile" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    """
+    i=s.rindex('</application>');s=s[:i]+add+s[i:]
+    open(p,'w',encoding='utf-8').write(s)
+print('quick capture added')
+PY
+
 cap() { echo "$(echo ${1:0:1} | tr a-z A-Z)${1:1}"; }
 for C in yellow orange red purple green teal blue grey pink; do
   for M in light dark; do
