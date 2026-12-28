@@ -364,7 +364,7 @@ CHECK="M4,7l2,2l3,-4 M12,7h8 M4,16l2,2l3,-4 M12,16h8"
 BG='<path android:pathData="M12,0a12,12 0,1 1,0 24a12,12 0,1 1,0 -24z" android:fillColor="#FFFFFF" />'
 vec ic_q_note 48 "$BG" "#2F6FE4" "$NOTE" 0.6
 vec ic_q_check 48 "$BG" "#2F6FE4" "$CHECK" 0.6
-vec ic_q_tile 24 "" "#FFFFFF" "$NOTE" 1
+vec ic_q_tile 24 "" "#FFFFFF" "M7,3H17A4,4 0,0 1,21 7V14.5L14.5,21H7A4,4 0,0 1,3 17V7A4,4 0,0 1,7 3Z M21,14.5H17A2.5,2.5 0,0 0,14.5 17V21 M7.5,8.5H15.5 M7.5,12.25H12.5" 1
 sc() { echo "  <shortcut android:shortcutId=\"$1\" android:icon=\"@drawable/ic_q_$2\" android:shortcutShortLabel=\"@string/q_$2\" android:shortcutLongLabel=\"@string/q_$2\"><intent android:action=\"$APPID.$3\" android:targetPackage=\"$APPID\" android:targetClass=\"$APPID.QuickActivity\" /></shortcut>"; }
 { echo '<?xml version="1.0" encoding="utf-8"?>'
   echo '<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">'

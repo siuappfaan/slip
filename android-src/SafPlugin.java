@@ -1,6 +1,9 @@
 package com.slip.app;
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -54,6 +57,36 @@ public class SafPlugin extends Plugin {
   @PluginMethod public void write(PluginCall c) {
     try (OutputStream s = getContext().getContentResolver().openOutputStream(Uri.parse(c.getString("uri")), "wt")) {
       s.write(c.getString("text", "").getBytes("UTF-8")); c.resolve();
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+  private static String b64(InputStream s) throws IOException {
+    ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] k = new byte[65536]; int n;
+    while ((n = s.read(k)) > 0) { b.write(k, 0, n); if (b.size() > 50 * 1024 * 1024) throw new IOException("File is too large"); }
+    return android.util.Base64.encodeToString(b.toByteArray(), android.util.Base64.NO_WRAP);
+  }
+  @PluginMethod public void readB64(PluginCall c) {
+    try (InputStream s = getContext().getContentResolver().openInputStream(Uri.parse(c.getString("uri")))) {
+      JSObject r = new JSObject(); r.put("data", b64(s)); c.resolve(r);
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+  @PluginMethod public void writeB64(PluginCall c) {
+    try (OutputStream s = getContext().getContentResolver().openOutputStream(Uri.parse(c.getString("uri")), "wt")) {
+      s.write(android.util.Base64.decode(c.getString("data", ""), android.util.Base64.DEFAULT)); c.resolve();
+    } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
+  }
+  @PluginMethod public void clipImage(PluginCall c) {
+    try {
+      ClipboardManager m = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+      ClipData d = m.getPrimaryClip();
+      JSObject r = new JSObject();
+      for (int i = 0; d != null && i < d.getItemCount(); i++) {
+        Uri u = d.getItemAt(i).getUri();
+        String t = u == null ? null : getContext().getContentResolver().getType(u);
+        if (t == null || !t.startsWith("image/")) continue;
+        try (InputStream s = getContext().getContentResolver().openInputStream(u)) { r.put("data", b64(s)); r.put("type", t); }
+        break;
+      }
+      c.resolve(r);
     } catch (Exception e) { c.reject(String.valueOf(e.getMessage())); }
   }
   @PluginMethod public void create(PluginCall c) {
