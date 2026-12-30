@@ -235,6 +235,15 @@ if 'android:name=".IconBlueDark"' not in s:
 print('icon aliases added')
 PY
 grep -q 'android.intent.action.SEND' "$MAN" || { echo "::error::Share entry missing from the manifest"; exit 1; }
+# share sheet entry gets its own icon
+python3 - "$MAN" <<'PY'
+import re,sys
+p=sys.argv[1];s=open(p,encoding='utf-8').read()
+if '@mipmap/ic_share' not in s:
+    s,n=re.subn(r'<activity\b(?=[^>]*android:name="\.MainActivity")',lambda m:m.group(0)+' android:icon="@mipmap/ic_share" android:roundIcon="@mipmap/ic_share"',s)
+    if not n: sys.exit('MainActivity not found for share icon')
+    open(p,'w',encoding='utf-8').write(s)
+PY
 # quick capture: launcher shortcuts and Quick Settings tile
 cat > $P/QuickPlugin.java <<'J'
 package __APPID__;
@@ -400,6 +409,13 @@ for C in yellow orange red purple green teal blue grey pink; do
   done
 done
 for F in ic_launcher ic_launcher_round ic_launcher_foreground ic_launcher_mono; do [ -f android/app/src/main/res/mipmap-xxhdpi/$F.png ] || { echo "::error::Icon artwork $F missing (replace the whole icons folder with the one from the zip)"; exit 1; }; done
+
+# share sheet icon: a copy of the light blue artwork, on pure white
+for D in android/app/src/main/res/mipmap-*; do
+  for E in png xml; do
+    if [ -f "$D/ic_launcher_blue_light.$E" ]; then cp "$D/ic_launcher_blue_light.$E" "$D/ic_share.$E"; fi
+  done
+done
 
 # default app icon: light blue
 for D in android/app/src/main/res/mipmap-*; do
